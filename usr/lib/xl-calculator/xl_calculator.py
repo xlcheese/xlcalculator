@@ -19,12 +19,27 @@ if __name__ == "__main__" and sys.argv[1:] == ["--refresh-rates"]:
     from currency import refresh_from_command_line
     sys.exit(refresh_from_command_line())
 
-# The Buffet menu places its pop-ups itself, which Wayland doesn't let a program do. On a Wayland
-# desktop, run through XWayland (X11), as Buffet Menu does; on Wayland itself only if there's no
-# XWayland (no DISPLAY). GTK chooses when Gdk is first imported (PyGObject connects to the display
-# then), so the choice comes before any gi import here, and nothing imported above may import Gdk or
-# Gtk. It's taken back right after, so the programs xl-Calculator starts choose for themselves.
-CHOOSING_X11 = "GDK_BACKEND" not in os.environ and bool(os.environ.get("DISPLAY"))
+
+def wants_wayland_menu():
+    """Preferences → Menu → "Wayland pop-ups": the Buffet menu as pop-ups attached to the window, on Wayland
+    itself. Read here, before GTK starts (config imports only GLib, which doesn't)."""
+    import json
+    from config import CONFIG_FILE
+    try:
+        with open(CONFIG_FILE) as f:
+            return json.load(f).get("wayland_menu") is True
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+# Unless Preferences → Menu asks for Wayland pop-ups, the Buffet menu places its pop-ups itself on the
+# screen, which Wayland doesn't let a program do. So on a Wayland desktop, run through XWayland (X11), as
+# Buffet Menu does; on Wayland itself only if there's no XWayland (no DISPLAY). GTK chooses when Gdk is
+# first imported (PyGObject connects to the display then), so the choice comes before any gi import here,
+# and nothing imported above may import Gdk or Gtk. It's taken back right after, so the programs
+# xl-Calculator starts choose for themselves.
+CHOOSING_X11 = ("GDK_BACKEND" not in os.environ and bool(os.environ.get("DISPLAY"))
+                and not wants_wayland_menu())
 if CHOOSING_X11:
     os.environ["GDK_BACKEND"] = "x11"
 

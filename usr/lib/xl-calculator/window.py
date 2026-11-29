@@ -117,6 +117,7 @@ class XCalculator(BasicMode, ScientificMode, FinancialMode, ProgrammerMode, Conv
         NUMBER_FORMAT.update(decimals=DEFAULT_DECIMALS, show_all=False)
         self.buffet_on = True           # Preferences → Menu: the Buffet menu, or a menu bar
         self.buffet_settings = dict(BUFFET_DEFAULTS)
+        self.wayland_menu = False       # Preferences → Menu: Wayland pop-ups, from the next start
 
         self.load_window_settings()
 
@@ -775,6 +776,7 @@ class XCalculator(BasicMode, ScientificMode, FinancialMode, ProgrammerMode, Conv
                         self.shown_currencies = shown
                     self.buffet_on = config.get("buffet_menu") is not False
                     self.buffet_settings = checked_buffet_settings(config.get("buffet"))
+                    self.wayland_menu = config.get("wayland_menu") is True
                     return
         except Exception as e:
             print(f"Failed to read settings cache: {e}")
@@ -805,6 +807,7 @@ class XCalculator(BasicMode, ScientificMode, FinancialMode, ProgrammerMode, Conv
                 "currencies": self.shown_currencies,
                 "buffet_menu": self.buffet_on,
                 "buffet": self.buffet_settings,
+                "wayland_menu": self.wayland_menu,
             }
             os.makedirs(os.path.dirname(CONFIG_FILE), exist_ok=True)
             with open(CONFIG_FILE, "w") as f:
