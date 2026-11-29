@@ -254,6 +254,7 @@ HELP_PAGES = (
         section_heading(_("Menu")),
         _("  • <b>Buffet menu:</b> Every menu at once, from a button in the title bar (default on). Switched off, xl-Calculator has a menu bar instead.\n"
           "  • <b>Menu layout</b>, <b>Menus per row</b>, <b>Row width</b>, <b>When there's no room below the title bar</b>, <b>Rows</b>, and <b>Keyboard shortcuts:</b> How the Buffet menu lays out its menus. Each choice is explained under its name. They start as two menus per row, as wide as the window, stacked up, with the shortcuts next to the items."),
+        _("  • <b>Wayland pop-ups (experimental):</b> On a Wayland desktop, the Buffet menu opens as Wayland pop-ups attached to the window, instead of xl-Calculator running through XWayland. Takes effect the next time xl-Calculator starts."),
     )),
     (N_("Keyboard"), None, SHORTCUTS_PAGE),     # drawn with key caps, like Xed's shortcuts window
 )

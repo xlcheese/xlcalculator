@@ -12,6 +12,8 @@ classic menu bar (Preferences → Menu).
 The Buffet menu is made from the menu bar's own items each time it opens, so the two always
 match: the modes shown in the Mode menu, the chosen mode, a greyed-out Print, the shortcuts."""
 
+import os
+
 import buffet
 from gi.repository import Gdk, GLib, Gtk
 from i18n import N_, _
@@ -67,6 +69,17 @@ def choice_note(note):
 style_ready = False     # buffet.set_up_style() is done once for all the windows
 
 
+def wayland_session():
+    """Whether xl-Calculator is on a Wayland desktop, so that it could use Wayland pop-ups (not in a Flatpak
+    that has only X11)."""
+    display = os.environ.get("WAYLAND_DISPLAY")
+    if not display:
+        return False
+    if not os.path.isabs(display):
+        display = os.path.join(os.environ.get("XDG_RUNTIME_DIR", ""), display)
+    return os.path.exists(display)
+
+
 def checked_buffet_settings(saved):
     """The Buffet menu's settings from the settings file, each one checked: the default if it's missing or odd."""
     settings = dict(BUFFET_DEFAULTS)
@@ -98,7 +111,8 @@ class BuffetMenuBar:
         self.buffet_shape = None    # the menus the Buffet menu was made from, to tell when they change
 
         self.header = Gtk.HeaderBar(show_close_button=True)
-        self.buffet_button = Gtk.ToggleButton(tooltip_text=_("Menu (F10)"))
+        # Not focused by a click, like the title bar's other buttons: the focus (and its ring) stays where it was
+        self.buffet_button = Gtk.ToggleButton(tooltip_text=_("Menu (F10)"), focus_on_click=False)
         self.buffet_button.set_image(Gtk.Image.new_from_icon_name("buffet-menu-symbolic", Gtk.IconSize.BUTTON))
         self.buffet_button.connect("toggled", self.on_buffet_toggled)
         self.header.pack_end(self.buffet_button)
@@ -273,6 +287,15 @@ class BuffetMenuBar:
         if everywhere:
             for window in self.other_calculators():
                 window.set_buffet_on(on, everywhere=False)
+                window.sync_preferences()
+
+    def set_wayland_menu(self, on, everywhere=True):
+        """Wayland pop-ups for the Buffet menu: from the next start, when GTK chooses X11 or Wayland."""
+        self.wayland_menu = on
+        self.save_window_settings()
+        if everywhere:
+            for window in self.other_calculators():
+                window.set_wayland_menu(on, everywhere=False)
                 window.sync_preferences()
 
     def set_buffet_setting(self, key, value, everywhere=True):

@@ -34,6 +34,11 @@ side by side, with the keyboard shortcuts next to the items. **Alt** and a menu'
 underlined letter opens it at that menu: Alt+M for Mode. **Edit → Preferences →
 Menu** sets how it lays out its menus, or switches back to a classic menu bar.
 
+On a Wayland desktop, xl-Calculator runs through XWayland, so that the Buffet menu
+can place itself. **Wayland pop-ups (experimental)**, in the same place, opens it
+as Wayland pop-ups attached to the window instead, with xl-Calculator running on
+Wayland itself, from the next time it starts.
+
 ![The Buffet menu](screenshots/buffet-menu.png)
 
 | Basic | Financial | Programmer |

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xl-Calculator 0.9.2\n"
 "Report-Msgid-Bugs-To: https://github.com/xlcheese/xlcalculator/issues\n"
-"POT-Creation-Date: 2026-11-18 04:50+0000\n"
+"POT-Creation-Date: 2026-11-29 02:50+0000\n"
 "PO-Revision-Date: 2026-10-31 04:29+0000\n"
 "Last-Translator: Draft by Claude (needs native review)\n"
 "Language-Team: Spanish\n"
@@ -37,96 +37,96 @@ msgstr "Entrada no válida"
 msgid "Calculation Error"
 msgstr "Error de cálculo"
 
-#: usr/lib/xl-calculator/buffet.py:251
+#: usr/lib/xl-calculator/buffet.py:258
 #, python-brace-format
 msgid "Shortcut: {shortcut}"
 msgstr "Atajo: {shortcut}"
 
-#: usr/lib/xl-calculator/buffet.py:395
+#: usr/lib/xl-calculator/buffet.py:504
 msgid "Close the menu"
 msgstr "Cerrar el menú"
 
-#: usr/lib/xl-calculator/buffet.py:1003
+#: usr/lib/xl-calculator/buffet.py:1266
 #: usr/lib/xl-calculator/documentation.py:233
-#: usr/lib/xl-calculator/window.py:205
+#: usr/lib/xl-calculator/window.py:206
 msgid "Preferences"
 msgstr "Preferencias"
 
-#: usr/lib/xl-calculator/buffet.py:1006
+#: usr/lib/xl-calculator/buffet.py:1269
 msgid "_Close"
 msgstr "_Cerrar"
 
-#: usr/lib/xl-calculator/buffet.py:1022
-#: usr/lib/xl-calculator/preferences.py:236
+#: usr/lib/xl-calculator/buffet.py:1285
+#: usr/lib/xl-calculator/preferences.py:237
 msgid "menus per row"
 msgstr "menús por fila"
 
-#: usr/lib/xl-calculator/buffet.py:1023 usr/lib/xl-calculator/menus.py:36
+#: usr/lib/xl-calculator/buffet.py:1286 usr/lib/xl-calculator/menus.py:38
 msgid "Menu layout"
 msgstr "Disposición de los menús"
 
-#: usr/lib/xl-calculator/buffet.py:1024 usr/lib/xl-calculator/menus.py:37
+#: usr/lib/xl-calculator/buffet.py:1287 usr/lib/xl-calculator/menus.py:39
 msgid "One row, then _equal rows"
 msgstr "Una fila, luego filas _iguales"
 
-#: usr/lib/xl-calculator/buffet.py:1025 usr/lib/xl-calculator/menus.py:38
+#: usr/lib/xl-calculator/buffet.py:1288 usr/lib/xl-calculator/menus.py:40
 msgid "If one row doesn't fit, as few rows as fit, with as many menus in each"
 msgstr ""
 "Si no cabe una fila, las menos filas que quepan, con tantos menús en cada una"
 
-#: usr/lib/xl-calculator/buffet.py:1026 usr/lib/xl-calculator/menus.py:39
+#: usr/lib/xl-calculator/buffet.py:1289 usr/lib/xl-calculator/menus.py:41
 msgid "One row, then fi_ll each row"
 msgstr "Una fila, luego _llenar cada fila"
 
-#: usr/lib/xl-calculator/buffet.py:1027 usr/lib/xl-calculator/menus.py:40
+#: usr/lib/xl-calculator/buffet.py:1290 usr/lib/xl-calculator/menus.py:42
 msgid "If one row doesn't fit, as many menus in each row as fit"
 msgstr "Si no cabe una fila, tantos menús en cada fila como quepan"
 
-#: usr/lib/xl-calculator/buffet.py:1028 usr/lib/xl-calculator/menus.py:41
+#: usr/lib/xl-calculator/buffet.py:1291 usr/lib/xl-calculator/menus.py:43
 msgid "T_wo rows"
 msgstr "_Dos filas"
 
-#: usr/lib/xl-calculator/buffet.py:1028 usr/lib/xl-calculator/menus.py:41
+#: usr/lib/xl-calculator/buffet.py:1291 usr/lib/xl-calculator/menus.py:43
 msgid "More rows only if two don't fit"
 msgstr "Más filas solo si no caben dos"
 
-#: usr/lib/xl-calculator/buffet.py:1029 usr/lib/xl-calculator/menus.py:42
+#: usr/lib/xl-calculator/buffet.py:1292 usr/lib/xl-calculator/menus.py:44
 msgid "_Fixed:"
 msgstr "_Fijo:"
 
-#: usr/lib/xl-calculator/buffet.py:1029 usr/lib/xl-calculator/menus.py:42
+#: usr/lib/xl-calculator/buffet.py:1292 usr/lib/xl-calculator/menus.py:44
 msgid "Always the same number of menus in each row"
 msgstr "Siempre el mismo número de menús en cada fila"
 
-#: usr/lib/xl-calculator/buffet.py:1031 usr/lib/xl-calculator/menus.py:43
+#: usr/lib/xl-calculator/buffet.py:1294 usr/lib/xl-calculator/menus.py:45
 msgid "Row width"
 msgstr "Ancho de las filas"
 
-#: usr/lib/xl-calculator/buffet.py:1032 usr/lib/xl-calculator/menus.py:44
+#: usr/lib/xl-calculator/buffet.py:1295 usr/lib/xl-calculator/menus.py:46
 msgid "The application's win_dow"
 msgstr "La _ventana de la aplicación"
 
-#: usr/lib/xl-calculator/buffet.py:1033 usr/lib/xl-calculator/menus.py:44
+#: usr/lib/xl-calculator/buffet.py:1296 usr/lib/xl-calculator/menus.py:46
 msgid "The menu stays inside the window when it can"
 msgstr "El menú queda dentro de la ventana cuando puede"
 
-#: usr/lib/xl-calculator/buffet.py:1034 usr/lib/xl-calculator/menus.py:45
+#: usr/lib/xl-calculator/buffet.py:1297 usr/lib/xl-calculator/menus.py:47
 msgid "The scree_n"
 msgstr "La _pantalla"
 
-#: usr/lib/xl-calculator/buffet.py:1034 usr/lib/xl-calculator/menus.py:45
+#: usr/lib/xl-calculator/buffet.py:1297 usr/lib/xl-calculator/menus.py:47
 msgid "Wider rows, so fewer of them"
 msgstr "Filas más anchas, así que menos filas"
 
-#: usr/lib/xl-calculator/buffet.py:1036 usr/lib/xl-calculator/menus.py:46
+#: usr/lib/xl-calculator/buffet.py:1299 usr/lib/xl-calculator/menus.py:48
 msgid "When there's no room below the title bar"
 msgstr "Cuando no hay espacio bajo la barra de título"
 
-#: usr/lib/xl-calculator/buffet.py:1037 usr/lib/xl-calculator/menus.py:47
+#: usr/lib/xl-calculator/buffet.py:1300 usr/lib/xl-calculator/menus.py:49
 msgid "Move the _menu up"
 msgstr "_Subir el menú"
 
-#: usr/lib/xl-calculator/buffet.py:1037 usr/lib/xl-calculator/menus.py:47
+#: usr/lib/xl-calculator/buffet.py:1300 usr/lib/xl-calculator/menus.py:49
 msgid ""
 "Above the title bar, or over it,\n"
 "with the rows as they are"
@@ -134,11 +134,11 @@ msgstr ""
 "Encima de la barra de título, o sobre ella,\n"
 "con las filas como están"
 
-#: usr/lib/xl-calculator/buffet.py:1038 usr/lib/xl-calculator/menus.py:48
+#: usr/lib/xl-calculator/buffet.py:1301 usr/lib/xl-calculator/menus.py:50
 msgid "Change the _rows to fit"
 msgstr "Ca_mbiar las filas para que quepa"
 
-#: usr/lib/xl-calculator/buffet.py:1038 usr/lib/xl-calculator/menus.py:48
+#: usr/lib/xl-calculator/buffet.py:1301 usr/lib/xl-calculator/menus.py:50
 msgid ""
 "Below the title bar,\n"
 "with fewer, wider rows"
@@ -146,15 +146,15 @@ msgstr ""
 "Bajo la barra de título,\n"
 "con menos filas, más anchas"
 
-#: usr/lib/xl-calculator/buffet.py:1040 usr/lib/xl-calculator/menus.py:49
+#: usr/lib/xl-calculator/buffet.py:1303 usr/lib/xl-calculator/menus.py:51
 msgid "Rows"
 msgstr "Filas"
 
-#: usr/lib/xl-calculator/buffet.py:1041 usr/lib/xl-calculator/menus.py:50
+#: usr/lib/xl-calculator/buffet.py:1304 usr/lib/xl-calculator/menus.py:52
 msgid "Lined _up"
 msgstr "_Alineadas"
 
-#: usr/lib/xl-calculator/buffet.py:1041 usr/lib/xl-calculator/menus.py:50
+#: usr/lib/xl-calculator/buffet.py:1304 usr/lib/xl-calculator/menus.py:52
 msgid ""
 "Each row starts at the same height,\n"
 "with a line between rows"
@@ -162,11 +162,11 @@ msgstr ""
 "Cada fila empieza a la misma altura,\n"
 "con una línea entre las filas"
 
-#: usr/lib/xl-calculator/buffet.py:1042 usr/lib/xl-calculator/menus.py:51
+#: usr/lib/xl-calculator/buffet.py:1305 usr/lib/xl-calculator/menus.py:53
 msgid "Stac_ked up"
 msgstr "_Unas sobre otras"
 
-#: usr/lib/xl-calculator/buffet.py:1042 usr/lib/xl-calculator/menus.py:51
+#: usr/lib/xl-calculator/buffet.py:1305 usr/lib/xl-calculator/menus.py:53
 msgid ""
 "Each menu right under the one above it:\n"
 "shorter, but busier"
@@ -174,35 +174,35 @@ msgstr ""
 "Cada menú justo debajo del de arriba:\n"
 "más bajo, pero más recargado"
 
-#: usr/lib/xl-calculator/buffet.py:1044 usr/lib/xl-calculator/menus.py:52
+#: usr/lib/xl-calculator/buffet.py:1307 usr/lib/xl-calculator/menus.py:54
 msgid "Keyboard shortcuts"
 msgstr "Atajos de teclado"
 
-#: usr/lib/xl-calculator/buffet.py:1045 usr/lib/xl-calculator/menus.py:53
+#: usr/lib/xl-calculator/buffet.py:1308 usr/lib/xl-calculator/menus.py:55
 msgid "_Show next to each item"
 msgstr "Mostrar junto a cada _elemento"
 
-#: usr/lib/xl-calculator/buffet.py:1045 usr/lib/xl-calculator/menus.py:53
+#: usr/lib/xl-calculator/buffet.py:1308 usr/lib/xl-calculator/menus.py:55
 msgid "As in other menus"
 msgstr "Como en otros menús"
 
-#: usr/lib/xl-calculator/buffet.py:1046 usr/lib/xl-calculator/menus.py:54
+#: usr/lib/xl-calculator/buffet.py:1309 usr/lib/xl-calculator/menus.py:56
 msgid "Show in a _tooltip"
 msgstr "Mostrar en una descripción emergen_te"
 
-#: usr/lib/xl-calculator/buffet.py:1047 usr/lib/xl-calculator/menus.py:54
+#: usr/lib/xl-calculator/buffet.py:1310 usr/lib/xl-calculator/menus.py:56
 msgid "Narrower menus: point at an item to see its shortcut"
 msgstr "Menús más estrechos: señale un elemento para ver su atajo"
 
-#: usr/lib/xl-calculator/buffet.py:1048 usr/lib/xl-calculator/menus.py:55
+#: usr/lib/xl-calculator/buffet.py:1311 usr/lib/xl-calculator/menus.py:57
 msgid "_Hide"
 msgstr "_Ocultar"
 
-#: usr/lib/xl-calculator/buffet.py:1048 usr/lib/xl-calculator/menus.py:55
+#: usr/lib/xl-calculator/buffet.py:1311 usr/lib/xl-calculator/menus.py:57
 msgid "The narrowest menus"
 msgstr "Los menús más estrechos"
 
-#: usr/lib/xl-calculator/buffet.py:1065
+#: usr/lib/xl-calculator/buffet.py:1328
 msgid "Chosen the first time this menu opens, from how many menus there are"
 msgstr "Se elige la primera vez que se abre este menú, según cuántos menús hay"
 
@@ -212,37 +212,37 @@ msgstr "Desarrollado con la ayuda de Claude, un asistente de IA de Anthropic"
 
 #: usr/lib/xl-calculator/config.py:90 usr/lib/xl-calculator/documentation.py:43
 #: usr/lib/xl-calculator/documentation.py:88
-#: usr/lib/xl-calculator/window.py:213
+#: usr/lib/xl-calculator/window.py:214
 msgid "Basic"
 msgstr "Básico"
 
 #: usr/lib/xl-calculator/config.py:90 usr/lib/xl-calculator/documentation.py:44
 #: usr/lib/xl-calculator/documentation.py:107
-#: usr/lib/xl-calculator/preferences.py:156 usr/lib/xl-calculator/window.py:218
+#: usr/lib/xl-calculator/preferences.py:157 usr/lib/xl-calculator/window.py:219
 msgid "Scientific"
 msgstr "Científico"
 
 #: usr/lib/xl-calculator/config.py:90
 #: usr/lib/xl-calculator/documentation.py:134
-#: usr/lib/xl-calculator/window.py:223
+#: usr/lib/xl-calculator/window.py:224
 msgid "Financial"
 msgstr "Financiero"
 
 #: usr/lib/xl-calculator/config.py:90 usr/lib/xl-calculator/documentation.py:46
 #: usr/lib/xl-calculator/documentation.py:166
-#: usr/lib/xl-calculator/preferences.py:161 usr/lib/xl-calculator/window.py:228
+#: usr/lib/xl-calculator/preferences.py:162 usr/lib/xl-calculator/window.py:229
 msgid "Programmer"
 msgstr "Programador"
 
 #: usr/lib/xl-calculator/config.py:90
 #: usr/lib/xl-calculator/documentation.py:194
-#: usr/lib/xl-calculator/window.py:233
+#: usr/lib/xl-calculator/window.py:234
 msgid "Unit Converter"
 msgstr "Conversor de unidades"
 
 #: usr/lib/xl-calculator/config.py:91
 #: usr/lib/xl-calculator/documentation.py:210
-#: usr/lib/xl-calculator/preferences.py:169 usr/lib/xl-calculator/window.py:238
+#: usr/lib/xl-calculator/preferences.py:170 usr/lib/xl-calculator/window.py:239
 msgid "Currency Converter"
 msgstr "Conversor de divisas"
 
@@ -705,7 +705,7 @@ msgid "Add or Remove Currencies…"
 msgstr "Añadir o quitar divisas…"
 
 #: usr/lib/xl-calculator/converter.py:315
-#: usr/lib/xl-calculator/programmer.py:221 usr/lib/xl-calculator/window.py:1133
+#: usr/lib/xl-calculator/programmer.py:221 usr/lib/xl-calculator/window.py:1136
 msgid "Can't paste that"
 msgstr "No se puede pegar eso"
 
@@ -715,11 +715,11 @@ msgstr "No se puede pegar eso"
 msgid "%b %d, %Y"
 msgstr "%d/%m/%Y"
 
-#: usr/lib/xl-calculator/currency.py:376
+#: usr/lib/xl-calculator/currency.py:383
 msgid "Exchange the two currencies"
 msgstr "Intercambiar las dos divisas"
 
-#: usr/lib/xl-calculator/currency.py:377
+#: usr/lib/xl-calculator/currency.py:384
 msgid ""
 "Refresh the exchange rates automatically. Change how often in Edit → "
 "Preferences."
@@ -727,23 +727,23 @@ msgstr ""
 "Actualizar los tipos de cambio automáticamente. Cambie la frecuencia en "
 "Editar → Preferencias."
 
-#: usr/lib/xl-calculator/currency.py:378
+#: usr/lib/xl-calculator/currency.py:385
 msgid "Download today's exchange rates"
 msgstr "Descargar los tipos de cambio de hoy"
 
-#: usr/lib/xl-calculator/currency.py:437 usr/lib/xl-calculator/window.py:47
+#: usr/lib/xl-calculator/currency.py:444 usr/lib/xl-calculator/window.py:47
 msgid "Refresh Rates"
 msgstr "Actualizar tipos"
 
-#: usr/lib/xl-calculator/currency.py:437
+#: usr/lib/xl-calculator/currency.py:444
 msgid "Download Rates"
 msgstr "Descargar tipos"
 
-#: usr/lib/xl-calculator/currency.py:479
+#: usr/lib/xl-calculator/currency.py:486
 msgid "Auto refresh off."
 msgstr "Actualización automática desactivada."
 
-#: usr/lib/xl-calculator/currency.py:482
+#: usr/lib/xl-calculator/currency.py:489
 #, python-brace-format
 msgid "Auto refresh on, every day, also when xl-Calculator is closed."
 msgid_plural ""
@@ -755,11 +755,11 @@ msgstr[1] ""
 "Actualización automática activada, cada {days} días, también con xl-"
 "Calculator cerrado."
 
-#: usr/lib/xl-calculator/currency.py:484 usr/lib/xl-calculator/currency.py:487
+#: usr/lib/xl-calculator/currency.py:491 usr/lib/xl-calculator/currency.py:494
 msgid "Change how often in Edit → Preferences."
 msgstr "Cambie la frecuencia en Editar → Preferencias."
 
-#: usr/lib/xl-calculator/currency.py:485
+#: usr/lib/xl-calculator/currency.py:492
 #, python-brace-format
 msgid "Auto refresh on, every day while xl-Calculator is open."
 msgid_plural "Auto refresh on, every {days} days while xl-Calculator is open."
@@ -770,65 +770,65 @@ msgstr[1] ""
 "Actualización automática activada, cada {days} días mientras xl-Calculator "
 "está abierto."
 
-#: usr/lib/xl-calculator/currency.py:520
+#: usr/lib/xl-calculator/currency.py:527
 msgid "Downloading exchange rates…"
 msgstr "Descargando tipos de cambio…"
 
-#: usr/lib/xl-calculator/currency.py:523
+#: usr/lib/xl-calculator/currency.py:530
 msgid "Couldn't reach the European Central Bank."
 msgstr "No se pudo conectar con el Banco Central Europeo."
 
-#: usr/lib/xl-calculator/currency.py:524
+#: usr/lib/xl-calculator/currency.py:531
 msgid "Check the internet connection, then click Download Rates again."
 msgstr "Compruebe la conexión a Internet y vuelva a pulsar Descargar tipos."
 
-#: usr/lib/xl-calculator/currency.py:525
+#: usr/lib/xl-calculator/currency.py:532
 msgid "Exchange rates come from central banks and the UN Treasury."
 msgstr ""
 "Los tipos de cambio vienen de bancos centrales y de la Tesorería de la ONU."
 
-#: usr/lib/xl-calculator/currency.py:526
+#: usr/lib/xl-calculator/currency.py:533
 msgid "Click Download Rates to get today's rates."
 msgstr "Pulse Descargar tipos para obtener los tipos de hoy."
 
-#: usr/lib/xl-calculator/currency.py:533
+#: usr/lib/xl-calculator/currency.py:540
 #, python-brace-format
 msgid "Couldn't download new rates. Using the rates from {date}."
 msgstr "No se pudieron descargar tipos nuevos. Se usan los tipos del {date}."
 
-#: usr/lib/xl-calculator/currency.py:542
+#: usr/lib/xl-calculator/currency.py:549
 #, python-brace-format
 msgid "European Central Bank rates, {date}"
 msgstr "Tipos del Banco Central Europeo, {date}"
 
-#: usr/lib/xl-calculator/currency.py:544
+#: usr/lib/xl-calculator/currency.py:551
 #, python-brace-format
 msgid "European Central Bank, {date}"
 msgstr "Banco Central Europeo, {date}"
 
-#: usr/lib/xl-calculator/currency.py:545
+#: usr/lib/xl-calculator/currency.py:552
 #, python-brace-format
 msgid "UN Treasury, {date}"
 msgstr "Tesorería de la ONU, {date}"
 
-#: usr/lib/xl-calculator/currency.py:546
+#: usr/lib/xl-calculator/currency.py:553
 #, python-brace-format
 msgid "Bank of Canada, {date}"
 msgstr "Banco de Canadá, {date}"
 
-#: usr/lib/xl-calculator/currency.py:548
+#: usr/lib/xl-calculator/currency.py:555
 #, python-brace-format
 msgid "UN Treasury operational rates, {date}"
 msgstr "Tipos operacionales de la Tesorería de la ONU, {date}"
 
-#: usr/lib/xl-calculator/currency.py:550
+#: usr/lib/xl-calculator/currency.py:557
 #, python-brace-format
 msgid "Bank of Canada rates, {date}"
 msgstr "Tipos del Banco de Canadá, {date}"
 
 #. Translators: the sources of the two rates, each with its date, such as
 #. "Rates: UN Treasury, Nov 15, 2026 · European Central Bank, Nov 17, 2026"
-#: usr/lib/xl-calculator/currency.py:553
+#: usr/lib/xl-calculator/currency.py:560
 #, python-brace-format
 msgid "Rates: {sources}"
 msgstr "Tipos: {sources}"
@@ -871,8 +871,8 @@ msgid "Show the most traded currencies and your own, as at first"
 msgstr "Mostrar las divisas más negociadas y la suya, como al principio"
 
 #: usr/lib/xl-calculator/currency_chooser.py:82
-#: usr/lib/xl-calculator/preferences.py:69
-#: usr/lib/xl-calculator/printing.py:146 usr/lib/xl-calculator/window.py:178
+#: usr/lib/xl-calculator/preferences.py:70
+#: usr/lib/xl-calculator/printing.py:146 usr/lib/xl-calculator/window.py:179
 msgid "Close"
 msgstr "Cerrar"
 
@@ -905,7 +905,7 @@ msgstr "Salir de xl-Calculator"
 
 #: usr/lib/xl-calculator/documentation.py:26
 #: usr/lib/xl-calculator/documentation.py:252
-#: usr/lib/xl-calculator/preferences.py:52
+#: usr/lib/xl-calculator/preferences.py:53
 msgid "Modes"
 msgstr "Modos"
 
@@ -1762,7 +1762,7 @@ msgstr ""
 "como estaban la primera vez; no toca el historial guardado."
 
 #: usr/lib/xl-calculator/documentation.py:235
-#: usr/lib/xl-calculator/preferences.py:51
+#: usr/lib/xl-calculator/preferences.py:52
 msgid "General"
 msgstr "General"
 
@@ -1867,8 +1867,8 @@ msgstr ""
 "modo queda activado."
 
 #: usr/lib/xl-calculator/documentation.py:254
-#: usr/lib/xl-calculator/preferences.py:53
-#: usr/lib/xl-calculator/preferences.py:216
+#: usr/lib/xl-calculator/preferences.py:54
+#: usr/lib/xl-calculator/preferences.py:217
 msgid "Menu"
 msgstr "Menú"
 
@@ -1891,11 +1891,23 @@ msgstr ""
 "opción se explica bajo su nombre. Al principio son dos menús por fila, tan "
 "anchos como la ventana, apilados y con los atajos junto a los elementos."
 
-#: usr/lib/xl-calculator/documentation.py:258
+#: usr/lib/xl-calculator/documentation.py:257
+msgid ""
+"  • <b>Wayland pop-ups (experimental):</b> On a Wayland desktop, the Buffet "
+"menu opens as Wayland pop-ups attached to the window, instead of xl-"
+"Calculator running through XWayland. Takes effect the next time xl-"
+"Calculator starts."
+msgstr ""
+"  • <b>Ventanas emergentes de Wayland (experimental):</b> En un escritorio "
+"Wayland, el menú Buffet se abre como ventanas emergentes de Wayland unidas a "
+"la ventana, en lugar de que xl-Calculator funcione a través de XWayland. Se "
+"aplica la próxima vez que se inicie xl-Calculator."
+
+#: usr/lib/xl-calculator/documentation.py:259
 msgid "Keyboard"
 msgstr "Teclado"
 
-#: usr/lib/xl-calculator/documentation.py:266
+#: usr/lib/xl-calculator/documentation.py:267
 msgid "Help - xl-Calculator"
 msgstr "Ayuda - xl-Calculator"
 
@@ -2019,79 +2031,79 @@ msgstr "Haga clic para usar de nuevo este cálculo"
 msgid "Click to use this number"
 msgstr "Haga clic para usar este número"
 
-#: usr/lib/xl-calculator/menus.py:101
+#: usr/lib/xl-calculator/menus.py:114
 msgid "Menu (F10)"
 msgstr "Menú (F10)"
 
-#: usr/lib/xl-calculator/preferences.py:24
+#: usr/lib/xl-calculator/preferences.py:25
 msgid "Everyday arithmetic"
 msgstr "Aritmética de todos los días"
 
-#: usr/lib/xl-calculator/preferences.py:25
+#: usr/lib/xl-calculator/preferences.py:26
 msgid "Powers, roots, trigonometry, logarithms, and more"
 msgstr "Potencias, raíces, trigonometría, logaritmos y más"
 
-#: usr/lib/xl-calculator/preferences.py:26
+#: usr/lib/xl-calculator/preferences.py:27
 msgid "Loans, savings, cash flows, and depreciation"
 msgstr "Préstamos, ahorros, flujos de caja y depreciación"
 
-#: usr/lib/xl-calculator/preferences.py:27
+#: usr/lib/xl-calculator/preferences.py:28
 msgid "Hexadecimal, binary, and bitwise operations"
 msgstr "Hexadecimal, binario y operaciones bit a bit"
 
-#: usr/lib/xl-calculator/preferences.py:28
+#: usr/lib/xl-calculator/preferences.py:29
 msgid "Lengths, weights, temperatures, and more"
 msgstr "Longitudes, pesos, temperaturas y más"
 
-#: usr/lib/xl-calculator/preferences.py:29
+#: usr/lib/xl-calculator/preferences.py:30
 msgid "Exchange rates for about 150 currencies"
 msgstr "Tipos de cambio de unas 150 divisas"
 
-#: usr/lib/xl-calculator/preferences.py:33
+#: usr/lib/xl-calculator/preferences.py:34
 msgid "Hexadecimal (HEX)"
 msgstr "Hexadecimal (HEX)"
 
-#: usr/lib/xl-calculator/preferences.py:33
+#: usr/lib/xl-calculator/preferences.py:34
 msgid "Decimal (DEC)"
 msgstr "Decimal (DEC)"
 
-#: usr/lib/xl-calculator/preferences.py:33
+#: usr/lib/xl-calculator/preferences.py:34
 msgid "Octal (OCT)"
 msgstr "Octal (OCT)"
 
-#: usr/lib/xl-calculator/preferences.py:33
+#: usr/lib/xl-calculator/preferences.py:34
 msgid "Binary (BIN)"
 msgstr "Binario (BIN)"
 
-#: usr/lib/xl-calculator/preferences.py:36
+#: usr/lib/xl-calculator/preferences.py:37
 msgid "64-bit (QWORD)"
 msgstr "64 bits (QWORD)"
 
-#: usr/lib/xl-calculator/preferences.py:36
+#: usr/lib/xl-calculator/preferences.py:37
 msgid "32-bit (DWORD)"
 msgstr "32 bits (DWORD)"
 
-#: usr/lib/xl-calculator/preferences.py:36
+#: usr/lib/xl-calculator/preferences.py:37
 msgid "16-bit (WORD)"
 msgstr "16 bits (WORD)"
 
-#: usr/lib/xl-calculator/preferences.py:36
+#: usr/lib/xl-calculator/preferences.py:37
 msgid "8-bit (BYTE)"
 msgstr "8 bits (BYTE)"
 
-#: usr/lib/xl-calculator/preferences.py:44
+#: usr/lib/xl-calculator/preferences.py:45
 msgid "xl-Calculator Preferences"
 msgstr "Preferencias de xl-Calculator"
 
-#: usr/lib/xl-calculator/preferences.py:63 usr/lib/xl-calculator/window.py:289
+#: usr/lib/xl-calculator/preferences.py:64 usr/lib/xl-calculator/window.py:290
 msgid "Documentation"
 msgstr "Documentación"
 
-#: usr/lib/xl-calculator/preferences.py:65
+#: usr/lib/xl-calculator/preferences.py:66
 msgid "Reset to Defaults"
 msgstr "Restablecer valores predeterminados"
 
-#: usr/lib/xl-calculator/preferences.py:66
+#: usr/lib/xl-calculator/preferences.py:67
 msgid ""
 "Put every preference back the way it was the first time. The saved history "
 "is kept."
@@ -2099,99 +2111,99 @@ msgstr ""
 "Devuelve todas las preferencias a como estaban la primera vez. El historial "
 "guardado se conserva."
 
-#: usr/lib/xl-calculator/preferences.py:143
+#: usr/lib/xl-calculator/preferences.py:144
 msgid "Numbers"
 msgstr "Números"
 
-#: usr/lib/xl-calculator/preferences.py:146
+#: usr/lib/xl-calculator/preferences.py:147
 msgid "Decimal places"
 msgstr "Decimales"
 
-#: usr/lib/xl-calculator/preferences.py:147
+#: usr/lib/xl-calculator/preferences.py:148
 msgid "Up to 50 places, using high-precision math (mpmath)."
 msgstr "Hasta 50 decimales, con matemática de alta precisión (mpmath)."
 
-#: usr/lib/xl-calculator/preferences.py:148
+#: usr/lib/xl-calculator/preferences.py:149
 msgid "Up to 15 places. Install python3-mpmath for up to 50."
 msgstr "Hasta 15 decimales. Instale python3-mpmath para tener hasta 50."
 
-#: usr/lib/xl-calculator/preferences.py:151
+#: usr/lib/xl-calculator/preferences.py:152
 msgid "Show all decimal places"
 msgstr "Mostrar todos los decimales"
 
-#: usr/lib/xl-calculator/preferences.py:154
+#: usr/lib/xl-calculator/preferences.py:155
 msgid "Thousands separators"
 msgstr "Separadores de miles"
 
-#: usr/lib/xl-calculator/preferences.py:154
+#: usr/lib/xl-calculator/preferences.py:155
 msgid "1234567 shows as 1,234,567."
 msgstr "1234567 se muestra como 1,234,567."
 
-#: usr/lib/xl-calculator/preferences.py:157
+#: usr/lib/xl-calculator/preferences.py:158
 msgid "Degrees"
 msgstr "Grados"
 
-#: usr/lib/xl-calculator/preferences.py:157
+#: usr/lib/xl-calculator/preferences.py:158
 msgid "Radians"
 msgstr "Radianes"
 
-#: usr/lib/xl-calculator/preferences.py:159
+#: usr/lib/xl-calculator/preferences.py:160
 msgid "Angle units"
 msgstr "Unidades de ángulo"
 
-#: usr/lib/xl-calculator/preferences.py:159
+#: usr/lib/xl-calculator/preferences.py:160
 msgid "Also changed by the Rad/Deg button."
 msgstr "También lo cambia el botón Rad/Deg."
 
-#: usr/lib/xl-calculator/preferences.py:164
+#: usr/lib/xl-calculator/preferences.py:165
 msgid "Word size"
 msgstr "Tamaño de palabra"
 
-#: usr/lib/xl-calculator/preferences.py:164
+#: usr/lib/xl-calculator/preferences.py:165
 msgid "Also changed by the QWORD/DWORD/WORD/BYTE button."
 msgstr "También lo cambia el botón QWORD/DWORD/WORD/BYTE."
 
-#: usr/lib/xl-calculator/preferences.py:167
+#: usr/lib/xl-calculator/preferences.py:168
 msgid "Starting number base"
 msgstr "Base numérica inicial"
 
-#: usr/lib/xl-calculator/preferences.py:167
+#: usr/lib/xl-calculator/preferences.py:168
 msgid "Also changed by the HEX, DEC, OCT, and BIN buttons."
 msgstr "También la cambian los botones HEX, DEC, OCT y BIN."
 
-#: usr/lib/xl-calculator/preferences.py:173
+#: usr/lib/xl-calculator/preferences.py:174
 msgid "Refresh rates automatically"
 msgstr "Actualizar tipos automáticamente"
 
-#: usr/lib/xl-calculator/preferences.py:177
+#: usr/lib/xl-calculator/preferences.py:178
 msgid "Refresh interval in days"
 msgstr "Intervalo de actualización en días"
 
-#: usr/lib/xl-calculator/preferences.py:177
+#: usr/lib/xl-calculator/preferences.py:178
 msgid "Number of days between automatic refreshes."
 msgstr "Número de días entre actualizaciones automáticas."
 
-#: usr/lib/xl-calculator/preferences.py:181
+#: usr/lib/xl-calculator/preferences.py:182
 msgid "Also when xl-Calculator is closed"
 msgstr "También con xl-Calculator cerrado"
 
-#: usr/lib/xl-calculator/preferences.py:182
+#: usr/lib/xl-calculator/preferences.py:183
 msgid "Choose…"
 msgstr "Elegir…"
 
-#: usr/lib/xl-calculator/preferences.py:184
+#: usr/lib/xl-calculator/preferences.py:185
 msgid "Currencies in the menus"
 msgstr "Divisas en los menús"
 
-#: usr/lib/xl-calculator/preferences.py:186
+#: usr/lib/xl-calculator/preferences.py:187
 msgid "History"
 msgstr "Historial"
 
-#: usr/lib/xl-calculator/preferences.py:189
+#: usr/lib/xl-calculator/preferences.py:190
 msgid "Keep history after closing"
 msgstr "Conservar el historial al cerrar"
 
-#: usr/lib/xl-calculator/preferences.py:190
+#: usr/lib/xl-calculator/preferences.py:191
 msgid ""
 "Show the saved history when xl-Calculator opens. It is always saved in ~/."
 "config/xl-calculator/history.json."
@@ -2199,90 +2211,114 @@ msgstr ""
 "Muestra el historial guardado al abrir xl-Calculator. Siempre se guarda en "
 "~/.config/xl-calculator/history.json."
 
-#: usr/lib/xl-calculator/preferences.py:192
+#: usr/lib/xl-calculator/preferences.py:193
 msgid "Delete Saved History…"
 msgstr "Eliminar historial guardado…"
 
-#: usr/lib/xl-calculator/preferences.py:194
+#: usr/lib/xl-calculator/preferences.py:195
 msgid "Saved history"
 msgstr "Historial guardado"
 
-#: usr/lib/xl-calculator/preferences.py:194
+#: usr/lib/xl-calculator/preferences.py:195
 msgid "Clear the history and delete the saved file."
 msgstr "Borra el historial y elimina el archivo guardado."
 
-#: usr/lib/xl-calculator/preferences.py:199
+#: usr/lib/xl-calculator/preferences.py:200
 msgid "Show in the Mode menu"
 msgstr "Mostrar en el menú Modo"
 
-#: usr/lib/xl-calculator/preferences.py:207
+#: usr/lib/xl-calculator/preferences.py:208
 msgid "At least one mode stays on."
 msgstr "Al menos un modo queda activado."
 
-#: usr/lib/xl-calculator/preferences.py:219
-#: usr/lib/xl-calculator/preferences.py:221
+#: usr/lib/xl-calculator/preferences.py:220
+#: usr/lib/xl-calculator/preferences.py:222
 msgid "Buffet menu"
 msgstr "Menú Buffet"
 
-#: usr/lib/xl-calculator/preferences.py:253
+#: usr/lib/xl-calculator/preferences.py:242
+msgid "Wayland pop-ups (experimental)"
+msgstr "Ventanas emergentes de Wayland (experimental)"
+
+#: usr/lib/xl-calculator/preferences.py:259
 #, python-brace-format
 msgid "2.5 shows as {example}."
 msgstr "2.5 se muestra como {example}."
 
-#: usr/lib/xl-calculator/preferences.py:254
+#: usr/lib/xl-calculator/preferences.py:260
 msgid "Pads answers with zeros to every decimal place."
 msgstr "Completa los resultados con ceros hasta todos los decimales."
 
-#: usr/lib/xl-calculator/preferences.py:264
+#: usr/lib/xl-calculator/preferences.py:270
 msgid "The same as the Auto Refresh button."
 msgstr "Lo mismo que el botón Autoactualizar."
 
-#: usr/lib/xl-calculator/preferences.py:265
+#: usr/lib/xl-calculator/preferences.py:271
 msgid "Click Download Rates in the Currency Converter first."
 msgstr "Pulse primero Descargar tipos en el Conversor de divisas."
 
-#: usr/lib/xl-calculator/preferences.py:272
+#: usr/lib/xl-calculator/preferences.py:278
 msgid "Needs xl-Calculator installed from its package."
 msgstr "Requiere xl-Calculator instalado desde su paquete."
 
-#: usr/lib/xl-calculator/preferences.py:273
+#: usr/lib/xl-calculator/preferences.py:279
 msgid "Rates will refresh in the background even when closed."
 msgstr ""
 "Los tipos se actualizarán en segundo plano incluso con xl-Calculator cerrado."
 
-#: usr/lib/xl-calculator/preferences.py:274
+#: usr/lib/xl-calculator/preferences.py:280
 msgid "Rates will only refresh while xl-Calculator is open."
 msgstr "Los tipos solo se actualizarán con xl-Calculator abierto."
 
-#: usr/lib/xl-calculator/preferences.py:276
+#: usr/lib/xl-calculator/preferences.py:282
 msgid "All the menus at once, from a button in the title bar."
 msgstr "Todos los menús a la vez, desde un botón en la barra de título."
 
-#: usr/lib/xl-calculator/preferences.py:277
+#: usr/lib/xl-calculator/preferences.py:283
 msgid "Off: a menu bar under the title bar."
 msgstr "Desactivado: una barra de menús bajo la barra de título."
 
-#: usr/lib/xl-calculator/preferences.py:289
+#: usr/lib/xl-calculator/preferences.py:297
+msgid "Only on a Wayland desktop."
+msgstr "Solo en un escritorio Wayland."
+
+#: usr/lib/xl-calculator/preferences.py:299
+msgid "Takes effect the next time xl-Calculator starts."
+msgstr "Se aplica la próxima vez que se inicie xl-Calculator."
+
+#: usr/lib/xl-calculator/preferences.py:301
+msgid "On: the menu opens as Wayland pop-ups, attached to the window."
+msgstr ""
+"Activado: el menú se abre como ventanas emergentes de Wayland, unidas a la "
+"ventana."
+
+#: usr/lib/xl-calculator/preferences.py:303
+msgid "Off: xl-Calculator runs through XWayland, which places the menu itself."
+msgstr ""
+"Desactivado: xl-Calculator funciona a través de XWayland y el menú se coloca "
+"por sí mismo."
+
+#: usr/lib/xl-calculator/preferences.py:308
 #, python-brace-format
 msgid "{count} of {total} currencies"
 msgid_plural "{count} of {total} currencies"
 msgstr[0] "{count} de {total} divisas"
 msgstr[1] "{count} de {total} divisas"
 
-#: usr/lib/xl-calculator/preferences.py:299
+#: usr/lib/xl-calculator/preferences.py:318
 msgid "Delete the saved history?"
 msgstr "¿Eliminar el historial guardado?"
 
-#: usr/lib/xl-calculator/preferences.py:300
+#: usr/lib/xl-calculator/preferences.py:319
 msgid "This clears the history and deletes the saved file. It can't be undone."
 msgstr ""
 "Esto borra el historial y elimina el archivo guardado. No se puede deshacer."
 
-#: usr/lib/xl-calculator/preferences.py:301
+#: usr/lib/xl-calculator/preferences.py:320
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: usr/lib/xl-calculator/preferences.py:302
+#: usr/lib/xl-calculator/preferences.py:321
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -2314,7 +2350,7 @@ msgstr "Página anterior"
 msgid "Next page"
 msgstr "Página siguiente"
 
-#: usr/lib/xl-calculator/printing.py:144 usr/lib/xl-calculator/window.py:171
+#: usr/lib/xl-calculator/printing.py:144 usr/lib/xl-calculator/window.py:172
 msgid "Print…"
 msgstr "Imprimir…"
 
@@ -2527,79 +2563,79 @@ msgstr "Intercambiar"
 msgid "Auto Refresh"
 msgstr "Autoactualizar"
 
-#: usr/lib/xl-calculator/window.py:154
+#: usr/lib/xl-calculator/window.py:155
 msgid "_File"
 msgstr "_Archivo"
 
-#: usr/lib/xl-calculator/window.py:158
+#: usr/lib/xl-calculator/window.py:159
 msgid "New Window"
 msgstr "Ventana nueva"
 
-#: usr/lib/xl-calculator/window.py:165
+#: usr/lib/xl-calculator/window.py:166
 msgid "Print Preview"
 msgstr "Vista previa de impresión"
 
-#: usr/lib/xl-calculator/window.py:183
+#: usr/lib/xl-calculator/window.py:184
 msgid "Quit"
 msgstr "Salir"
 
-#: usr/lib/xl-calculator/window.py:189
+#: usr/lib/xl-calculator/window.py:190
 msgid "_Edit"
 msgstr "_Editar"
 
-#: usr/lib/xl-calculator/window.py:193
+#: usr/lib/xl-calculator/window.py:194
 msgid "Copy"
 msgstr "Copiar"
 
-#: usr/lib/xl-calculator/window.py:198
+#: usr/lib/xl-calculator/window.py:199
 msgid "Paste"
 msgstr "Pegar"
 
-#: usr/lib/xl-calculator/window.py:210
+#: usr/lib/xl-calculator/window.py:211
 msgid "_Mode"
 msgstr "_Modo"
 
-#: usr/lib/xl-calculator/window.py:250
+#: usr/lib/xl-calculator/window.py:251
 msgid "_View"
 msgstr "_Ver"
 
-#: usr/lib/xl-calculator/window.py:255
+#: usr/lib/xl-calculator/window.py:256
 msgid "Clear History"
 msgstr "Borrar historial"
 
-#: usr/lib/xl-calculator/window.py:262
+#: usr/lib/xl-calculator/window.py:263
 msgid "Larger Font"
 msgstr "Letra más grande"
 
-#: usr/lib/xl-calculator/window.py:267
+#: usr/lib/xl-calculator/window.py:268
 msgid "Smaller Font"
 msgstr "Letra más pequeña"
 
-#: usr/lib/xl-calculator/window.py:272
+#: usr/lib/xl-calculator/window.py:273
 msgid "Reset Font Size"
 msgstr "Restablecer tamaño de letra"
 
-#: usr/lib/xl-calculator/window.py:280
+#: usr/lib/xl-calculator/window.py:281
 msgid "Reset View"
 msgstr "Restablecer vista"
 
-#: usr/lib/xl-calculator/window.py:285
+#: usr/lib/xl-calculator/window.py:286
 msgid "_Help"
 msgstr "Ay_uda"
 
-#: usr/lib/xl-calculator/window.py:294
+#: usr/lib/xl-calculator/window.py:295
 msgid "Keyboard Shortcuts"
 msgstr "Atajos de teclado"
 
-#: usr/lib/xl-calculator/window.py:301
+#: usr/lib/xl-calculator/window.py:302
 msgid "About"
 msgstr "Acerca de"
 
-#: usr/lib/xl-calculator/window.py:513
+#: usr/lib/xl-calculator/window.py:514
 msgid "Add this conversion to the history"
 msgstr "Añadir esta conversión al historial"
 
-#: usr/lib/xl-calculator/window.py:517
+#: usr/lib/xl-calculator/window.py:518
 msgid ""
 "Clear all stored financial values: N, I/Y, PV, PMT, FV, cash flows, P1/P2, "
 "and the P/Y and BGN settings"
@@ -2607,11 +2643,11 @@ msgstr ""
 "Borrar todos los valores financieros guardados: N, I/Y, PV, PMT, FV, flujos "
 "de caja, P1/P2 y los ajustes P/Y y BGN"
 
-#: usr/lib/xl-calculator/window.py:926
+#: usr/lib/xl-calculator/window.py:929
 msgid "Delete the character before the cursor (Backspace)"
 msgstr "Borrar el carácter anterior al cursor (Retroceso)"
 
-#: usr/lib/xl-calculator/window.py:1277
+#: usr/lib/xl-calculator/window.py:1280
 msgid ""
 "A calculator for Linux Mint and the Cinnamon desktop, with Basic, "
 "Scientific, Financial, Programmer, Unit Converter, and Currency Converter "
@@ -2622,7 +2658,7 @@ msgstr ""
 "Conversor de divisas."
 
 #. Translators: your name (and email), one translator per line; shown in About → Credits
-#: usr/lib/xl-calculator/window.py:1281
+#: usr/lib/xl-calculator/window.py:1284
 msgid "translator-credits"
 msgstr ""
 

@@ -17,7 +17,8 @@ from currency import (DEFAULT_INTERVAL, MAX_INTERVAL, Rates, background_refresh_
 from engine import DEFAULT_DECIMALS, MAX_DECIMALS, NUMBER_FORMAT, format_number, mpmath
 from history import SavedHistory
 from buffet import LAYOUT_FIXED
-from menus import BUFFET_DEFAULTS, BUFFET_OPTIONS, MENU_COUNT, choice_label, choice_note
+from menus import BUFFET_DEFAULTS, BUFFET_OPTIONS, MENU_COUNT, choice_label, choice_note, wayland_session
+from buffet import on_wayland
 
 
 MODE_DESCRIPTIONS = {
@@ -235,6 +236,11 @@ class PreferencesWindow(Gtk.Window):
                     lambda: c.set_buffet_setting("per-row", s.get_value_as_int())))
                 per_row = _("menus per row")
                 self.row(box, per_row[:1].upper() + per_row[1:], self.buffet_per_row)
+        self.wayland_switch = Gtk.Switch()
+        self.wayland_switch.connect("notify::active", lambda s, p: self.changed(
+            lambda: c.set_wayland_menu(s.get_active())))
+        self.wayland_hint = self.row(box, _("Wayland pop-ups (experimental)"), self.wayland_switch, "")
+        self.buffet_lines.append(self.wayland_switch.get_parent())
         return scroller
 
     # --- keeping the controls and the calculator in step
@@ -283,6 +289,19 @@ class PreferencesWindow(Gtk.Window):
         for line in self.buffet_lines:
             line.set_sensitive(c.buffet_on)
         self.buffet_per_row.set_value(c.buffet_settings["per-row"])
+        available = wayland_session()
+        self.wayland_switch.set_active(c.wayland_menu)
+        self.wayland_switch.set_sensitive(c.buffet_on and available)
+        now = on_wayland(self)
+        if not available:
+            hint = _("Only on a Wayland desktop.")
+        elif c.wayland_menu != now:
+            hint = _("Takes effect the next time xl-Calculator starts.")
+        elif now:
+            hint = _("On: the menu opens as Wayland pop-ups, attached to the window.")
+        else:
+            hint = _("Off: xl-Calculator runs through XWayland, which places the menu itself.")
+        self.wayland_hint.set_text(hint)
         self.buffet_per_row.get_parent().set_sensitive(c.buffet_on and c.buffet_settings["layout"] == LAYOUT_FIXED)
         offered = offered_currencies()
         shown = sum(1 for code in offered if code in set(c.shown_currency_codes()))
@@ -433,6 +452,7 @@ class PreferencesActions:
         self.set_currency_auto(False)
         self.set_shown_currencies(None)
         self.set_buffet_on(True)
+        self.set_wayland_menu(False)
         for key, value in BUFFET_DEFAULTS.items():
             self.set_buffet_setting(key, value)
         self.sync_preferences()
