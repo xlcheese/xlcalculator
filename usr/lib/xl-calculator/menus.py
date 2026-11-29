@@ -111,7 +111,8 @@ class BuffetMenuBar:
         self.buffet_shape = None    # the menus the Buffet menu was made from, to tell when they change
 
         self.header = Gtk.HeaderBar(show_close_button=True)
-        self.buffet_button = Gtk.ToggleButton(tooltip_text=_("Menu (F10)"))
+        # Not focused by a click, like the title bar's other buttons: the focus (and its ring) stays where it was
+        self.buffet_button = Gtk.ToggleButton(tooltip_text=_("Menu (F10)"), focus_on_click=False)
         self.buffet_button.set_image(Gtk.Image.new_from_icon_name("buffet-menu-symbolic", Gtk.IconSize.BUTTON))
         self.buffet_button.connect("toggled", self.on_buffet_toggled)
         self.header.pack_end(self.buffet_button)
