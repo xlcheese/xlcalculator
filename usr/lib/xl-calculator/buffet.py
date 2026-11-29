@@ -587,6 +587,21 @@ class BuffetMenu:
             lambda _seat, _window, *_data: popup.show(), None)
         return status == Gdk.GrabStatus.SUCCESS
 
+    def clear_hover(self):
+        """On Wayland: the button doesn't learn that the pointer left it while the menu had the mouse, so it would
+        stay highlighted after the menu closes, unless the pointer is still on it (closing the menu with it)."""
+        toplevel = self.button.get_toplevel().get_window()
+        if toplevel is None:
+            return
+        pointer = toplevel.get_display().get_default_seat().get_pointer()
+        under = pointer.get_window_at_position()[0]
+        if under is not None and under.get_toplevel() == toplevel:
+            x, y = toplevel.get_device_position(pointer)[1:3]
+            bx, by = self.button.translate_coordinates(self.button.get_toplevel(), 0, 0)
+            if bx <= x < bx + self.button.get_allocated_width() and by <= y < by + self.button.get_allocated_height():
+                return
+        self.button.unset_state_flags(Gtk.StateFlags.PRELIGHT)
+
     def watch_popup(self, popup):
         """On Wayland: notices when the window manager closes the menu itself (a click in another program)."""
         popup.connect("window-state-event", self.on_window_state)
@@ -629,6 +644,8 @@ class BuffetMenu:
         self.is_open = False
         self.close_levels(0)
         self.select(None)
+        if self.native:
+            self.clear_hover()
         self.popup.grab_remove()
         self.popup.get_display().get_default_seat().ungrab()
         self.popup.hide()
