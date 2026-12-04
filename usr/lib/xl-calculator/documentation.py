@@ -18,12 +18,21 @@ from i18n import N_, _
 SHORTCUTS_PAGE = "shortcuts"
 
 
+def mode_list_accelerator():
+    """Alt and the Mode menu's underlined letter, which differs by language (M in English)."""
+    label = _("_Mode")
+    index = label.find("_")
+    letter = label[index + 1].lower() if 0 <= index < len(label) - 1 else "m"
+    return "<Alt>" + (Gdk.keyval_name(Gdk.unicode_to_keyval(ord(letter))) or "m")
+
+
 SHORTCUT_COLUMNS = (
     ((_("Windows"), (("F10", _("Open the menu")),
                      ("<Control>n", _("Open a new window")),
                      ("<Control>w", _("Close the window")),
                      ("<Control>q", _("Quit xl-Calculator")))),
-     (_("Modes"), (("<Control><Alt>b", _("Switch to Basic")),
+     (_("Modes"), ((mode_list_accelerator(), _("Choose the mode from the title")),
+                   ("<Control><Alt>b", _("Switch to Basic")),
                    ("<Control><Alt>s", _("Switch to Scientific")),
                    ("<Control><Alt>f", _("Switch to Financial")),
                    ("<Control><Alt>p", _("Switch to Programmer")),
@@ -81,7 +90,9 @@ HELP_PAGES = (
         _("<b>Window size and text size</b>\n"
           "Stretch the history taller and every mode keeps that height. Each mode remembers its own width. <b>View → Larger Font</b>, <b>Smaller Font</b>, and <b>Reset Font Size</b> change the text size, and <b>View → Reset View</b> returns to the original window size."),
         _("<b>The menu</b>\n"
-          "The button at the right of the title bar opens the Buffet menu: every menu at once, side by side. F10 opens it too, and Alt with a menu's underlined letter opens it at that menu, such as Alt+M for Mode. Preferences → Menu changes how it looks, or brings back a menu bar."),
+          "The button at the right of the title bar opens the Buffet menu: every menu at once, side by side. F10 opens it too, and Alt with a menu's underlined letter opens it at that menu, such as Alt+V for View. Preferences → Menu changes how it looks, or brings back a menu bar."),
+        _("<b>The mode</b>\n"
+          "The title shows the mode, such as Basic. Click it, or press Alt+M, to choose another mode. To close the window, use the button in the title bar, Ctrl+W, or Ctrl+Q to close every window. With a menu bar instead of the Buffet menu, the modes, Close and Quit are in its menus."),
         _("<b>Preferences</b>\n"
           "<b>Edit → Preferences</b> sets decimal places, thousands separators, angle units, and more. Also choose which modes appear in the Mode menu."),
     )),
