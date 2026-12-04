@@ -7,6 +7,12 @@ Files: *
 Copyright: 2026 Wesley Hayslip
 License: GPL-3+
 
+Files: usr/share/metainfo/io.github.xlcheese.XlCalculator.metainfo.xml
+Copyright: 2026 Wesley Hayslip
+License: CC0-1.0
+Comment: AppStream asks for the metadata itself to be under CC0, so that software
+ centres can use it freely.
+
 License: GPL-3+
  This program is free software: you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -23,3 +29,10 @@ License: GPL-3+
  .
  On Debian systems, the complete text of the GNU General Public
  License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: CC0-1.0
+ To the extent possible under law, the author has waived all copyright and
+ related or neighboring rights to this file.
+ .
+ On Debian systems, the complete text of the CC0 1.0 Universal license can be
+ found in "/usr/share/common-licenses/CC0-1.0".
