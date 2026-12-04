@@ -69,6 +69,11 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.13" date="2026-12-04">
+      <description>
+        <p>On a Wayland desktop, the Buffet menu opens in the right place again: xl-Calculator now really runs through XWayland. A new, experimental setting in Preferences → Menu opens the Buffet menu as Wayland pop-ups instead, with xl-Calculator running on Wayland itself. The Buffet button no longer keeps the keyboard focus after a click.</p>
+      </description>
+    </release>
     <release version="0.12" date="2026-11-23">
       <description>
         <p>Ready for Flathub. On a Wayland desktop, xl-Calculator runs through XWayland so the Buffet menu opens in the right place. The icon has hand-drawn small sizes as PNG, and searching Add or Remove Currencies also finds a currency by its English name in any language.</p>
