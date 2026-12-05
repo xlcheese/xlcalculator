@@ -11,7 +11,8 @@ every menu at once, from one button in the title bar.
 
 ## Modes
 
-Choose a mode from the **Mode** menu (or Ctrl+Alt and the mode's first letter).
+Click the title, which shows the mode in use, to choose another mode (or press
+Alt+M, or Ctrl+Alt and the mode's first letter).
 
 - **Basic**: everyday sums
 - **Scientific**: powers, roots, trigonometry, logarithms, factorials, combinations, and a menu of more functions
@@ -31,8 +32,11 @@ shortcuts.
 
 The button at the right of the title bar (or **F10**) shows every menu at once,
 side by side, with the keyboard shortcuts next to the items. **Alt** and a menu's
-underlined letter opens it at that menu: Alt+M for Mode. **Edit → Preferences →
-Menu** sets how it lays out its menus, or switches back to a classic menu bar.
+underlined letter opens it at that menu: Alt+V for View. The modes are in the
+title instead, one click away, and the title bar's close button (or Ctrl+W, and
+Ctrl+Q for every window) closes the window. **Edit → Preferences → Menu** sets
+how the Buffet menu lays out its menus, or switches back to a classic menu bar,
+with Mode, Close and Quit in its menus.
 
 On a Wayland desktop, xl-Calculator runs through XWayland, so that the Buffet menu
 can place itself. **Wayland pop-ups (experimental)**, in the same place, opens it
