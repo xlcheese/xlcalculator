@@ -34,27 +34,27 @@
   <screenshots>
     <screenshot type="default">
       <caption>Scientific mode</caption>
-      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.12/screenshots/scientific.png</image>
+      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.13/screenshots/scientific.png</image>
     </screenshot>
     <screenshot>
       <caption>Every menu at once, from one button</caption>
-      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.12/screenshots/buffet-menu.png</image>
+      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.13/screenshots/buffet-menu.png</image>
     </screenshot>
     <screenshot>
       <caption>About 150 currencies, with official rates</caption>
-      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.12/screenshots/currency-converter.png</image>
+      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.13/screenshots/currency-converter.png</image>
     </screenshot>
     <screenshot>
       <caption>Loans, savings, cash flows, and depreciation</caption>
-      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.12/screenshots/financial.png</image>
+      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.13/screenshots/financial.png</image>
     </screenshot>
     <screenshot>
       <caption>Hexadecimal, binary, and bitwise operators</caption>
-      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.12/screenshots/programmer.png</image>
+      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.13/screenshots/programmer.png</image>
     </screenshot>
     <screenshot>
       <caption>Twelve kinds of units, converted as you type</caption>
-      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.12/screenshots/unit-converter.png</image>
+      <image>https://raw.githubusercontent.com/xlcheese/xlcalculator/v0.13/screenshots/unit-converter.png</image>
     </screenshot>
   </screenshots>
   <branding>
@@ -69,9 +69,9 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="0.13" date="2026-12-04">
+    <release version="0.13" date="2026-12-05">
       <description>
-        <p>On a Wayland desktop, the Buffet menu opens in the right place again: xl-Calculator now really runs through XWayland. A new, experimental setting in Preferences → Menu opens the Buffet menu as Wayland pop-ups instead, with xl-Calculator running on Wayland itself. The Buffet button no longer keeps the keyboard focus after a click.</p>
+        <p>The title shows the mode and lists the modes when clicked, so the Buffet menu is about a third shorter. On a Wayland desktop, the Buffet menu opens in the right place again: xl-Calculator now really runs through XWayland. A new, experimental setting in Preferences → Menu opens the Buffet menu as Wayland pop-ups instead, with xl-Calculator running on Wayland itself. The Buffet button no longer keeps the keyboard focus after a click.</p>
       </description>
     </release>
     <release version="0.12" date="2026-11-23">
