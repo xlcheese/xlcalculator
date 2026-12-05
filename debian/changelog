@@ -1,3 +1,11 @@
+xl-calculator (0.13.1) noble; urgency=medium
+
+  * The icon is also installed as /usr/share/pixmaps/xl-calculator.svg, under
+    the package's name, where Linux Mint's Software Manager looks for it:
+    it showed a plain box instead.
+
+ -- Wesley Hayslip <xl_cheese@hotmail.com>  Sat, 05 Dec 2026 18:00:00 +0000
+
 xl-calculator (0.13) noble; urgency=medium
 
   * On a Wayland desktop, xl-Calculator really runs through XWayland now, as

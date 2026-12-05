@@ -69,6 +69,11 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.13.1" date="2026-12-05">
+      <description>
+        <p>Linux Mint's Software Manager shows xl-Calculator's icon.</p>
+      </description>
+    </release>
     <release version="0.13" date="2026-12-05">
       <description>
         <p>The title shows the mode and lists the modes when clicked, so the Buffet menu is about a third shorter. On a Wayland desktop, the Buffet menu opens in the right place again: xl-Calculator now really runs through XWayland. A new, experimental setting in Preferences → Menu opens the Buffet menu as Wayland pop-ups instead, with xl-Calculator running on Wayland itself. The Buffet button no longer keeps the keyboard focus after a click.</p>

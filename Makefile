@@ -52,6 +52,10 @@ install: all
 	install -Dm644 usr/share/man/man1/xl-calculator.1 $(DESTDIR)$(PREFIX)/share/man/man1/xl-calculator.1
 	install -Dm644 usr/share/icons/hicolor/scalable/apps/$(APP_ID).svg \
 		$(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/$(APP_ID).svg
+	# the same icon under the package's name: Linux Mint's Software Manager looks for an apt package's
+	# icon by its package name, not its app ID (an icon theme, then /usr/share/pixmaps)
+	install -Dm644 usr/share/icons/hicolor/scalable/apps/$(APP_ID).svg \
+		$(DESTDIR)$(PREFIX)/share/pixmaps/xl-calculator.svg
 	# the small sizes are PNG, drawn pixel by pixel (their sources are in data/icons)
 	for size in 16x16 24x24 32x32; do \
 		install -Dm644 usr/share/icons/hicolor/$$size/apps/$(APP_ID).png \
