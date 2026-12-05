@@ -1,3 +1,21 @@
+xl-calculator (0.13) noble; urgency=medium
+
+  * On a Wayland desktop, xl-Calculator really runs through XWayland now, as
+    0.12 meant to: GDK_BACKEND is chosen before GTK starts, so the Buffet
+    menu opens under its button again instead of in the middle of the screen.
+  * Preferences → Menu → Wayland pop-ups (experimental, off by default): the
+    Buffet menu opens as Wayland pop-ups attached to the window, with
+    xl-Calculator running on Wayland itself, from its next start.
+  * With the Buffet menu, the title shows the mode ("Basic ▾") and lists the
+    modes when clicked, or with Alt+M. The Buffet menu leaves out Mode,
+    Close and Quit (the title bar's close button, Ctrl+W and Ctrl+Q do
+    those), so it is about a third shorter. The menu bar keeps all three.
+  * The Buffet button no longer takes the keyboard focus when clicked, so
+    its focus ring doesn't stay on it.
+  * First release in the xl-apps PPA (ppa:xl-cheese/xl-apps).
+
+ -- Wesley Hayslip <xl_cheese@hotmail.com>  Sat, 05 Dec 2026 12:00:00 +0000
+
 xl-calculator (0.12) unstable; urgency=medium
 
   * On a Wayland desktop, xl-Calculator runs through XWayland (X11), so the
