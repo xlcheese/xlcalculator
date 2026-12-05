@@ -180,11 +180,13 @@ class XCalculator(BasicMode, ScientificMode, FinancialMode, ProgrammerMode, Conv
         close_item.add_accelerator("activate", accel_group, Gdk.KEY_w, Gdk.ModifierType.CONTROL_MASK, Gtk.AccelFlags.VISIBLE)
         close_item.connect("activate", lambda w: self.close())
         file_menu.append(close_item)
+        self.close_menu_item = close_item       # left out of the Buffet menu: the title bar has a close button
 
         quit_item = Gtk.MenuItem(label=_("Quit"))
         quit_item.add_accelerator("activate", accel_group, Gdk.KEY_q, Gdk.ModifierType.CONTROL_MASK, Gtk.AccelFlags.VISIBLE)
         quit_item.connect("activate", self.quit_calculator)
         file_menu.append(quit_item)
+        self.quit_menu_item = quit_item
 
         edit_menu = Gtk.Menu()
         edit_item = Gtk.MenuItem.new_with_mnemonic(_("_Edit"))
@@ -210,6 +212,7 @@ class XCalculator(BasicMode, ScientificMode, FinancialMode, ProgrammerMode, Conv
         mode_menu = Gtk.Menu()
         mode_item = Gtk.MenuItem.new_with_mnemonic(_("_Mode"))
         mode_item.set_submenu(mode_menu)
+        self.mode_menu_item = mode_item     # with the Buffet menu, the modes are in the title instead
 
         basic_radio = Gtk.RadioMenuItem(label=_("Basic"))
         basic_radio.set_active(self.current_mode == "Basic")
