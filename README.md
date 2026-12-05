@@ -61,7 +61,7 @@ Download the `.deb` from the [latest release](https://github.com/xlcheese/xlcalc
 and open it, or install it from a terminal:
 
 ```
-sudo apt install ./xl-calculator_0.13_all.deb
+sudo apt install ./xl-calculator_0.13.1_all.deb
 ```
 
 xl-Calculator then appears in the menu under **Accessories**.
@@ -77,7 +77,7 @@ the `.flatpak` from the [latest release](https://github.com/xlcheese/xlcalculato
 and open it, or install it from a terminal:
 
 ```
-flatpak install --user xl-calculator-0.13.flatpak
+flatpak install --user xl-calculator-0.13.1.flatpak
 ```
 
 If the GNOME runtime it needs isn't installed yet, Flatpak offers to download it

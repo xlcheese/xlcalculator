@@ -61,7 +61,7 @@ MAX_SAVED_HISTORY = 500
 APP_ID = "io.github.xlcheese.XlCalculator"     # also the name of the .desktop and metainfo files
 
 
-APP_VERSION = "0.13"
+APP_VERSION = "0.13.1"
 
 
 APP_WEBSITE = "https://github.com/xlcheese/xlcalculator"
