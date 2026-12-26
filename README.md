@@ -56,16 +56,31 @@ Wayland itself, from the next time it starts.
 
 ## Install
 
-### Linux Mint, Ubuntu, and Debian
+### Linux Mint and Ubuntu (PPA)
 
-Download the `.deb` from the [latest release](https://github.com/xlcheese/xlcalculator/releases/latest)
+Add the xl-apps PPA once, and xl-Calculator updates with the rest of the system:
+
+```
+sudo add-apt-repository ppa:xl-cheese/xl-apps
+sudo apt update
+sudo apt install xl-calculator
+```
+
+It's built for Ubuntu 24.04 (Linux Mint 22) and Ubuntu 26.04 (Linux Mint 27). The
+same PPA has the other xl apps.
+
+### Linux Mint, Ubuntu, and Debian (.deb)
+
+Or download the `.deb` from the [latest release](https://github.com/xlcheese/xlcalculator/releases/latest)
 and open it, or install it from a terminal:
 
 ```
 sudo apt install ./xl-calculator_0.14_all.deb
 ```
 
-xl-Calculator then appears in the menu under **Accessories**.
+It doesn't update by itself: install the next release's `.deb` the same way.
+
+Either way, xl-Calculator then appears in the menu under **Accessories**.
 
 Until version 0.10, xl-Calculator was called Xcalculator. Installing xl-Calculator
 replaces it, and the first time it starts it copies over your settings, history,
