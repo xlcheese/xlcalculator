@@ -1,5 +1,6 @@
-# A copy of buffet.py from Buffet Menu, https://github.com/xlcheese/buffet-menu (release 0.1.1),
-# by the same author and under the same license (GPL-3.0-or-later). Changes there are copied here.
+# A copy of buffet.py from Buffet Menu, https://github.com/xlcheese/buffet-menu (release 0.1.1, with the
+# Buffet button's side and the packed rows from 0.1.4), by the same author and under the same license
+# (GPL-3.0-or-later). Changes there are copied here.
 # Added here for xl-Calculator: the Wayland mode (BuffetMenu.native), pop-ups attached to the window and placed
 # in its coordinates, for when xl-Calculator runs on Wayland itself (Preferences → Menu → Wayland pop-ups).
 """Buffet menu: every menu of a GTK 3 application at once, in rows of columns, in a pop-up under its header bar.
@@ -65,6 +66,10 @@ NO_ROOM_ROWS = "rows"      # stays below the header bar, with fewer, wider rows,
 # How the menus of a row line up
 ROWS_LINED = "lined"       # each row of menus starts at the same height, with a line between the rows
 ROWS_STACKED = "stacked"   # each menu right under the one above it: a shorter menu
+ROWS_PACKED = "packed"     # stacked up, each menu under the shortest column (see packed_positions()): shorter still
+# Packed: a menu only leaves the column plain stacking would put it in for one shorter by at least this many items,
+# so that a menu that grows a little doesn't move the others about
+PACKED_TOLERANCE_ITEMS = 2
 # How wide the rows of the buffet menu can be
 WIDTH_WINDOW = "window"    # as wide as the application's window
 WIDTH_SCREEN = "screen"    # as wide as the screen
@@ -98,7 +103,7 @@ def load_settings():
         settings["width"] = WIDTH_WINDOW
     if settings["no-room"] not in (NO_ROOM_MOVE, NO_ROOM_ROWS):
         settings["no-room"] = NO_ROOM_MOVE
-    if settings["rows"] not in (ROWS_LINED, ROWS_STACKED):
+    if settings["rows"] not in (ROWS_LINED, ROWS_STACKED, ROWS_PACKED):
         settings["rows"] = ROWS_LINED
     settings.pop("too-big", None)
     return settings
@@ -472,6 +477,8 @@ class BuffetMenu:
         self.selected = None
         self.disabled = set()   # the items the application has disabled, by their paths ("Edit → Paste")
         self.shortcut_keys = None   # the keyboard shortcut that opens the menu, as (key, modifiers): it closes it too
+        # The Buffet button at the left of the header bar: the menu opens from the left then (see place())
+        self.button_at_start = False
         self.pointer = None     # where the mouse pointer was last seen, on the screen
         self.levels = []        # the open submenus, from the outermost
         self.sub_popups = []    # a pop-up window for each depth of submenu, kept for the next time
@@ -711,20 +718,52 @@ class BuffetMenu:
 
     def positions(self, per_row):
         """Where each menu goes in rows of this many, as (row, column of the grid). A last row with fewer menus
-        lines up on the right, near the Buffet button."""
+        lines up on the right."""
         count = len(self.columns)
         last_row = (count - 1) // per_row * per_row
         shift = per_row - (count - last_row)
         return [(index // per_row, index % per_row + (shift if index >= last_row else 0)) for index in range(count)]
 
+    def packed_positions(self, per_row):
+        """Where each menu goes when packed, as (place in its column, column of the grid). The first row goes across
+        the top as usual (File, Edit, View… where they're expected), then each menu, in order, goes under the
+        column that is shortest so far, if that saves at least PACKED_TOLERANCE_ITEMS items' height over where
+        plain stacking would put it; ties go to the right. Only the menus' heights count, never where the window
+        is, so the arrangement only changes with the number of menus per row, or a menu's length."""
+        item = next((column.items[0] for column in self.columns if column.items), None)
+        tolerance = PACKED_TOLERANCE_ITEMS * (item.get_preferred_height()[1] if item else 0)
+        plain = self.positions(per_row)
+        menu_heights = [column.get_preferred_height()[1] for column in self.columns]
+        heights = [0] * per_row
+        depths = [0] * per_row
+        packed = []
+        for height, (row, position) in zip(menu_heights, plain):
+            if row > 0:
+                shortest = min(range(per_row), key=lambda place: (heights[place], -place))
+                if heights[position] - heights[shortest] >= tolerance:
+                    position = shortest
+            packed.append((depths[position], position))
+            depths[position] += 1
+            heights[position] += height
+        # Placed one at a time, it can end up taller than plain stacking (a long menu moved under a long column):
+        # then plain stacking it is
+        plain_heights = [0] * per_row
+        for height, (_row, position) in zip(menu_heights, plain):
+            plain_heights[position] += height
+        return packed if max(heights) < max(plain_heights) else plain
+
+    def placed(self, per_row):
+        """Where each menu goes in rows of this many: packed (packed_positions()), or in rows (positions())."""
+        return self.packed_positions(per_row) if self.rows == ROWS_PACKED else self.positions(per_row)
+
     def make_grid(self, per_row):
-        """The menus in rows of this many, lined up in rows or stacked up in the columns of the grid."""
+        """The menus in rows of this many, lined up in rows or stacked up (or packed) in the columns of the grid."""
         for column in self.columns:
             if column.get_parent():
                 column.get_parent().remove(column)
-        positions = self.positions(per_row)
+        positions = self.placed(per_row)
         self.places = dict(zip(self.columns, positions))
-        if self.rows == ROWS_STACKED:
+        if self.rows in (ROWS_STACKED, ROWS_PACKED):
             # Each menu right under the one above it
             grid = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
             stacks = [Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.START) for _ in range(per_row)]
@@ -745,16 +784,16 @@ class BuffetMenu:
     def grid_size(self, per_row):
         """About how big the menus are in rows of this many: each column of the grid is as wide as the widest
         menu in it, and each row as tall as its tallest menu, or each column as tall as its stack of menus."""
-        positions = self.positions(per_row)
+        positions = self.placed(per_row)
         column_widths = [0] * per_row
         column_heights = [0] * per_row
-        row_heights = [0] * (positions[-1][0] + 1)
+        row_heights = [0] * (max(row for row, _position in positions) + 1)
         for column, (row, position) in zip(self.columns, positions):
             width, height = column.get_preferred_width()[1], column.get_preferred_height()[1]
             column_widths[position] = max(column_widths[position], width)
             column_heights[position] += height
             row_heights[row] = max(row_heights[row], height)
-        return sum(column_widths), max(column_heights) if self.rows == ROWS_STACKED else sum(row_heights)
+        return sum(column_widths), max(column_heights) if self.rows in (ROWS_STACKED, ROWS_PACKED) else sum(row_heights)
 
     def menus_per_row(self):
         """How many menus to put in each row, for the layout. To move the menu up when it doesn't fit below the
@@ -837,7 +876,7 @@ class BuffetMenu:
         # Shrinks the pop-up to the menu, which may have become smaller since it was last shown
         self.popup.resize(1, 1)
         size = self.popup.get_preferred_size()[1]
-        x = left + width - size.width if size.width <= width else left
+        x = left + width - size.width if size.width <= width and not self.button_at_start else left
         x = max(workarea.x, min(x, workarea.x + workarea.width - size.width))
         if top + height + size.height <= bottom:
             y = top + height
@@ -1320,6 +1359,8 @@ class PreferencesDialog(Gtk.Dialog):
         self.add_choices(right, _("Rows"), "rows", (
             (ROWS_LINED, _("Lined _up"), None, _("Each row starts at the same height,\nwith a line between rows")),
             (ROWS_STACKED, _("Stac_ked up"), None, _("Each menu right under the one above it:\nshorter, but busier")),
+            (ROWS_PACKED, _("Stacked up, _packed"), None,
+             _("Each menu under the shortest column so far:\nshorter still, in a looser order")),
         ))
         self.add_choices(right, _("Keyboard shortcuts"), "shortcuts", (
             (SHORTCUTS_SHOW, _("_Show next to each item"), None, _("As in other menus")),
