@@ -1,3 +1,24 @@
+xl-calculator (0.14) noble; urgency=medium
+
+  * The Buffet button is at the far left of the title bar by default, where
+    a menu bar's first menu would be, and the menu opens from the window's
+    left edge. Preferences → Menu → Buffet button puts it on the right; it
+    moves at once.
+  * A new choice for the Buffet menu's rows: Stacked up, packed (each menu
+    under the shortest column so far). The default is still Stacked up.
+  * Add or Remove Currencies says when the UN Treasury's rates, which most
+    currencies come from, haven't been downloaded (as for anyone who used
+    the converter before 0.11), with a Refresh Rates button, and fills in
+    the list once they arrive. If they can't be downloaded, it says so. A
+    search for the Bulgarian lev explains that the euro replaced it.
+  * Swedish translation, by Daniel Nylander.
+  * The icon is also installed as /usr/share/pixmaps/xl-calculator.svg,
+    under the package's name, where Linux Mint's Software Manager looks for
+    it: it showed a plain box.
+  * New screenshots, with the mode in the title and the button at the left.
+
+ -- Wesley Hayslip <xl_cheese@hotmail.com>  Sat, 26 Dec 2026 12:00:00 +0000
+
 xl-calculator (0.13) noble; urgency=medium
 
   * On a Wayland desktop, xl-Calculator really runs through XWayland now, as
