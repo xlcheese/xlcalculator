@@ -71,7 +71,7 @@
   <releases>
     <release version="0.14" date="2026-12-26">
       <description>
-        <p>The Buffet button moves to the far left of the title bar, where a menu bar's first menu would be; Preferences → Menu can put it back on the right. A new "Stacked up, packed" choice for the menu's rows, a Swedish translation by Daniel Nylander, and the icon in Linux Mint's Software Manager.</p>
+        <p>The Buffet button moves to the far left of the title bar, where a menu bar's first menu would be; Preferences → Menu can put it back on the right. Add or Remove Currencies now offers to download the UN Treasury's rates when they're missing, so all of about 150 currencies show up. A new "Stacked up, packed" choice for the menu's rows, a Swedish translation by Daniel Nylander, and the icon in Linux Mint's Software Manager.</p>
       </description>
     </release>
     <release version="0.13" date="2026-12-05">
