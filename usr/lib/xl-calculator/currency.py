@@ -131,6 +131,15 @@ def fetch(url):
         return response.read(MAX_RATES_SIZE).decode("utf-8", "replace")
 
 
+# The sources (UN, BOC) that the last download_rates() couldn't get: their rates are then kept from last time, or
+# missing, and the Currency Converter says so
+last_failed = set()
+
+# Currencies replaced by the euro that people still look for: no bank publishes their rates any more. Code: its
+# English name (as a fallback for names iso-codes no longer has) and the date it was replaced.
+RETIRED_CURRENCIES = {"BGN": ("Bulgarian Lev", "2026-01-01"), "HRK": ("Croatian Kuna", "2023-01-01")}
+
+
 def download_rates():
     """Download today's rates and keep a copy. Raises OSError or ValueError if the European Central Bank's
     can't be had: they are needed for all the others. The UN Treasury's (fetched only when ours are two
@@ -139,6 +148,7 @@ def download_rates():
     now = time.time()
     data = {"date": date, "downloaded": now, "rates": {c: str(r) for c, r in rates.items()}}
     previous = read_rates_file() or {}
+    last_failed.clear()
     for key, url, parse, due in ((UN, UN_URL, parse_un_rates, UN_DAYS * 86400 - 600),
                                  (BOC, BOC_URL, parse_boc_rate, 0)):
         part = previous.get(key)
@@ -148,6 +158,7 @@ def download_rates():
                 part = {"date": part_date, "downloaded": now, "rates": {c: str(r) for c, r in part_rates.items()}}
             except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
                 print(f"Couldn't download the {key.upper()} exchange rates: {error}")
+                last_failed.add(key)
         if isinstance(part, dict):
             data[key] = part
     os.makedirs(RATES_DIR, exist_ok=True)
@@ -316,6 +327,7 @@ class Rates:
     loaded = False
     downloading = False
     failed = False                          # the last download didn't work
+    un_failed = False                       # it worked, but not the UN Treasury's part
 
     @classmethod
     def get(cls):
@@ -539,6 +551,8 @@ class CurrencyMode:
         if Rates.failed:
             return line + "\n" + _("Couldn't download new rates. Using the rates from {date}.").format(
                 date=rates_date_text(data))
+        if Rates.un_failed and UN not in data["dates"]:
+            return line + "\n" + _("Couldn't download the UN Treasury's rates, which most currencies need.")
         return line + "\n" + self.rates_sources_line(data, from_code, to_code)
 
     @staticmethod
@@ -579,6 +593,7 @@ class CurrencyMode:
         def done(result):
             Rates.downloading = False
             Rates.failed = result is None
+            Rates.un_failed = result is not None and UN in last_failed
             if result is not None:
                 Rates.data, Rates.loaded = result, True
             for window in [self] + self.other_calculators():
@@ -588,6 +603,8 @@ class CurrencyMode:
 
     def currency_update_screen(self, new_rates=False):
         self.sync_preferences()             # its Auto Refresh switch waits for the first rates
+        if self.currency_chooser is not None:
+            self.currency_chooser.rates_changed(new_rates)
         if self.current_mode != "Currency Converter":
             return
         if new_rates:

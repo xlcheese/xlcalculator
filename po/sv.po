@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xl-Calculator 0.13\n"
 "Report-Msgid-Bugs-To: https://github.com/xlcheese/xlcalculator/issues\n"
-"POT-Creation-Date: 2026-12-26 03:14+0000\n"
+"POT-Creation-Date: 2026-12-26 18:21+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish\n"
@@ -723,15 +723,15 @@ msgstr "Det går inte att klistra in det där"
 
 #. Translators: the date of the exchange rates, in Python's strftime format
 #. (%b month, %d day, %Y year), e.g. "Oct 28, 2026"
-#: usr/lib/xl-calculator/currency.py:248
+#: usr/lib/xl-calculator/currency.py:259
 msgid "%b %d, %Y"
 msgstr "%d %b %Y"
 
-#: usr/lib/xl-calculator/currency.py:383
+#: usr/lib/xl-calculator/currency.py:395
 msgid "Exchange the two currencies"
 msgstr "Byt plats på de två valutorna"
 
-#: usr/lib/xl-calculator/currency.py:384
+#: usr/lib/xl-calculator/currency.py:396
 msgid ""
 "Refresh the exchange rates automatically. Change how often in Edit → "
 "Preferences."
@@ -739,23 +739,27 @@ msgstr ""
 "Uppdatera växelkurser automatiskt. Ändra intervallet under Redigera → "
 "Inställningar."
 
-#: usr/lib/xl-calculator/currency.py:385
+#: usr/lib/xl-calculator/currency.py:397
 msgid "Download today's exchange rates"
 msgstr "Hämta dagens växelkurser"
 
-#: usr/lib/xl-calculator/currency.py:444 usr/lib/xl-calculator/window.py:47
+#: usr/lib/xl-calculator/currency.py:456
+#: usr/lib/xl-calculator/currency_chooser.py:128
+#: usr/lib/xl-calculator/currency_chooser.py:132
+#: usr/lib/xl-calculator/window.py:47
 msgid "Refresh Rates"
 msgstr "Uppdatera kurser"
 
-#: usr/lib/xl-calculator/currency.py:444
+#: usr/lib/xl-calculator/currency.py:456
+#: usr/lib/xl-calculator/currency_chooser.py:124
 msgid "Download Rates"
 msgstr "Hämta kurser"
 
-#: usr/lib/xl-calculator/currency.py:486
+#: usr/lib/xl-calculator/currency.py:498
 msgid "Auto refresh off."
 msgstr "Automatisk uppdatering avstängd."
 
-#: usr/lib/xl-calculator/currency.py:489
+#: usr/lib/xl-calculator/currency.py:501
 #, python-brace-format
 msgid "Auto refresh on, every day, also when xl-Calculator is closed."
 msgid_plural ""
@@ -764,11 +768,11 @@ msgstr[0] "Automatisk uppdatering varje dag, även när xl-Calculator är stäng
 msgstr[1] ""
 "Automatisk uppdatering var {days}:e dag, även när xl-Calculator är stängd."
 
-#: usr/lib/xl-calculator/currency.py:491 usr/lib/xl-calculator/currency.py:494
+#: usr/lib/xl-calculator/currency.py:503 usr/lib/xl-calculator/currency.py:506
 msgid "Change how often in Edit → Preferences."
 msgstr "Ändra intervallet under Redigera → Inställningar."
 
-#: usr/lib/xl-calculator/currency.py:492
+#: usr/lib/xl-calculator/currency.py:504
 #, python-brace-format
 msgid "Auto refresh on, every day while xl-Calculator is open."
 msgid_plural "Auto refresh on, every {days} days while xl-Calculator is open."
@@ -776,112 +780,155 @@ msgstr[0] "Automatisk uppdatering varje dag medan xl-Calculator är öppen."
 msgstr[1] ""
 "Automatisk uppdatering var {days}:e dag medan xl-Calculator är öppen."
 
-#: usr/lib/xl-calculator/currency.py:527
+#: usr/lib/xl-calculator/currency.py:539
 msgid "Downloading exchange rates…"
 msgstr "Hämtar växelkurser…"
 
-#: usr/lib/xl-calculator/currency.py:530
+#: usr/lib/xl-calculator/currency.py:542
 msgid "Couldn't reach the European Central Bank."
 msgstr "Kunde inte nå Europeiska centralbanken."
 
-#: usr/lib/xl-calculator/currency.py:531
+#: usr/lib/xl-calculator/currency.py:543
 msgid "Check the internet connection, then click Download Rates again."
 msgstr ""
 "Kontrollera internetanslutningen och klicka sedan på Hämta kurser igen."
 
-#: usr/lib/xl-calculator/currency.py:532
+#: usr/lib/xl-calculator/currency.py:544
 msgid "Exchange rates come from central banks and the UN Treasury."
 msgstr "Växelkurserna kommer från centralbanker och FN:s finansavdelning."
 
-#: usr/lib/xl-calculator/currency.py:533
+#: usr/lib/xl-calculator/currency.py:545
 msgid "Click Download Rates to get today's rates."
 msgstr "Klicka på Hämta kurser för att få dagens kurser."
 
-#: usr/lib/xl-calculator/currency.py:540
+#: usr/lib/xl-calculator/currency.py:552
 #, python-brace-format
 msgid "Couldn't download new rates. Using the rates from {date}."
 msgstr "Kunde inte hämta nya kurser. Använder kurserna från {date}."
 
-#: usr/lib/xl-calculator/currency.py:549
+#: usr/lib/xl-calculator/currency.py:555
+msgid "Couldn't download the UN Treasury's rates, which most currencies need."
+msgstr ""
+"Det gick inte att hämta FN-finansförvaltningens kurser, som de flesta "
+"valutor behöver."
+
+#: usr/lib/xl-calculator/currency.py:563
 #, python-brace-format
 msgid "European Central Bank rates, {date}"
 msgstr "Europeiska centralbankens kurser, {date}"
 
-#: usr/lib/xl-calculator/currency.py:551
+#: usr/lib/xl-calculator/currency.py:565
 #, python-brace-format
 msgid "European Central Bank, {date}"
 msgstr "Europeiska centralbanken, {date}"
 
-#: usr/lib/xl-calculator/currency.py:552
+#: usr/lib/xl-calculator/currency.py:566
 #, python-brace-format
 msgid "UN Treasury, {date}"
 msgstr "FN:s finansavdelning, {date}"
 
-#: usr/lib/xl-calculator/currency.py:553
+#: usr/lib/xl-calculator/currency.py:567
 #, python-brace-format
 msgid "Bank of Canada, {date}"
 msgstr "Kanadas centralbank, {date}"
 
-#: usr/lib/xl-calculator/currency.py:555
+#: usr/lib/xl-calculator/currency.py:569
 #, python-brace-format
 msgid "UN Treasury operational rates, {date}"
 msgstr "FN:s operativa växelkurser, {date}"
 
-#: usr/lib/xl-calculator/currency.py:557
+#: usr/lib/xl-calculator/currency.py:571
 #, python-brace-format
 msgid "Bank of Canada rates, {date}"
 msgstr "Kanadas centralbanks kurser, {date}"
 
 #. Translators: the sources of the two rates, each with its date, such as
 #. "Rates: UN Treasury, Nov 15, 2026 · European Central Bank, Nov 17, 2026"
-#: usr/lib/xl-calculator/currency.py:560
+#: usr/lib/xl-calculator/currency.py:574
 #, python-brace-format
 msgid "Rates: {sources}"
 msgstr "Kurser: {sources}"
 
-#: usr/lib/xl-calculator/currency_chooser.py:19
+#: usr/lib/xl-calculator/currency_chooser.py:20
 msgid "UN Treasury, monthly"
 msgstr "FN:s finansavdelning, månadsvis"
 
-#: usr/lib/xl-calculator/currency_chooser.py:21
+#: usr/lib/xl-calculator/currency_chooser.py:22
 msgid "Bank of Canada, daily"
 msgstr "Kanadas centralbank, dagligen"
 
-#: usr/lib/xl-calculator/currency_chooser.py:22
+#: usr/lib/xl-calculator/currency_chooser.py:23
 msgid "European Central Bank, daily"
 msgstr "Europeiska centralbanken, dagligen"
 
-#: usr/lib/xl-calculator/currency_chooser.py:29
+#: usr/lib/xl-calculator/currency_chooser.py:30
 msgid "Currencies in the Menus"
 msgstr "Valutor i menyerna"
 
-#: usr/lib/xl-calculator/currency_chooser.py:38
+#: usr/lib/xl-calculator/currency_chooser.py:39
 msgid "Tick the currencies to show in the Currency Converter's menus."
 msgstr "Markera de valutor som ska visas i valutaomvandlarens menyer."
 
-#: usr/lib/xl-calculator/currency_chooser.py:41
+#: usr/lib/xl-calculator/currency_chooser.py:42
 msgid "Search by name or code"
 msgstr "Sök efter namn eller kod"
 
-#: usr/lib/xl-calculator/currency_chooser.py:72
-msgid "More currencies appear here once rates have been downloaded."
-msgstr "Fler valutor visas här när kurserna har hämtats."
-
-#: usr/lib/xl-calculator/currency_chooser.py:79
+#: usr/lib/xl-calculator/currency_chooser.py:74
 msgid "Common Currencies"
 msgstr "Vanliga valutor"
 
-#: usr/lib/xl-calculator/currency_chooser.py:80
+#: usr/lib/xl-calculator/currency_chooser.py:75
 msgid "Show the most traded currencies and your own, as at first"
 msgstr "Visa de mest omsatta valutorna och din egen, som från början"
 
-#: usr/lib/xl-calculator/currency_chooser.py:82
+#: usr/lib/xl-calculator/currency_chooser.py:77
 #: usr/lib/xl-calculator/preferences.py:70
 #: usr/lib/xl-calculator/printing.py:146 usr/lib/xl-calculator/window.py:179
 msgid "Close"
 msgstr "Stäng"
 
-#: usr/lib/xl-calculator/currency_chooser.py:111
+#: usr/lib/xl-calculator/currency_chooser.py:123
+msgid ""
+"Most currencies come from the UN Treasury's rates, downloaded with the "
+"central banks'."
+msgstr ""
+"De flesta valutor kommer från FN-finansförvaltningens kurser, som hämtas "
+"tillsammans med centralbankernas."
+
+#: usr/lib/xl-calculator/currency_chooser.py:126
+msgid ""
+"Couldn't download the UN Treasury's rates, which most currencies come from. "
+"Check the internet connection, then try again."
+msgstr ""
+"Det gick inte att hämta FN-finansförvaltningens kurser, som de flesta "
+"valutor kommer från. Kontrollera internetanslutningen och försök igen."
+
+#: usr/lib/xl-calculator/currency_chooser.py:130
+msgid ""
+"About 120 more currencies come from the UN Treasury's rates, which haven't "
+"been downloaded yet."
+msgstr ""
+"Ungefär 120 valutor till kommer från FN-finansförvaltningens kurser, som "
+"inte har hämtats än."
+
+#: usr/lib/xl-calculator/currency_chooser.py:134
+msgid "Downloading…"
+msgstr "Hämtar…"
+
+#: usr/lib/xl-calculator/currency_chooser.py:156
+#, python-brace-format
+msgid ""
+"The {currency} ({code}) was replaced by the euro on {date}, so no bank "
+"publishes a rate for it any more."
+msgstr ""
+"{currency} ({code}) ersattes av euron den {date}, så ingen bank publicerar "
+"någon kurs för den längre."
+
+#: usr/lib/xl-calculator/currency_chooser.py:161
+msgid "No currency matches."
+msgstr "Ingen valuta matchar."
+
+#: usr/lib/xl-calculator/currency_chooser.py:182
 #, python-brace-format
 msgid "{count} of {total} currencies in the menus"
 msgid_plural "{count} of {total} currencies in the menus"

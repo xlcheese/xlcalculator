@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xl-Calculator 0.9.2\n"
 "Report-Msgid-Bugs-To: https://github.com/xlcheese/xlcalculator/issues\n"
-"POT-Creation-Date: 2026-12-26 03:14+0000\n"
+"POT-Creation-Date: 2026-12-26 18:21+0000\n"
 "PO-Revision-Date: 2026-10-31 04:29+0000\n"
 "Last-Translator: Draft by Claude (needs native review)\n"
 "Language-Team: German\n"
@@ -726,15 +726,15 @@ msgstr "Das kann nicht eingefügt werden"
 
 #. Translators: the date of the exchange rates, in Python's strftime format
 #. (%b month, %d day, %Y year), e.g. "Oct 28, 2026"
-#: usr/lib/xl-calculator/currency.py:248
+#: usr/lib/xl-calculator/currency.py:259
 msgid "%b %d, %Y"
 msgstr "%d.%m.%Y"
 
-#: usr/lib/xl-calculator/currency.py:383
+#: usr/lib/xl-calculator/currency.py:395
 msgid "Exchange the two currencies"
 msgstr "Die beiden Währungen tauschen"
 
-#: usr/lib/xl-calculator/currency.py:384
+#: usr/lib/xl-calculator/currency.py:396
 msgid ""
 "Refresh the exchange rates automatically. Change how often in Edit → "
 "Preferences."
@@ -742,23 +742,27 @@ msgstr ""
 "Die Wechselkurse automatisch aktualisieren. Wie oft, legen Sie unter "
 "Bearbeiten → Einstellungen fest."
 
-#: usr/lib/xl-calculator/currency.py:385
+#: usr/lib/xl-calculator/currency.py:397
 msgid "Download today's exchange rates"
 msgstr "Die heutigen Wechselkurse herunterladen"
 
-#: usr/lib/xl-calculator/currency.py:444 usr/lib/xl-calculator/window.py:47
+#: usr/lib/xl-calculator/currency.py:456
+#: usr/lib/xl-calculator/currency_chooser.py:128
+#: usr/lib/xl-calculator/currency_chooser.py:132
+#: usr/lib/xl-calculator/window.py:47
 msgid "Refresh Rates"
 msgstr "Kurse aktualisieren"
 
-#: usr/lib/xl-calculator/currency.py:444
+#: usr/lib/xl-calculator/currency.py:456
+#: usr/lib/xl-calculator/currency_chooser.py:124
 msgid "Download Rates"
 msgstr "Kurse herunterladen"
 
-#: usr/lib/xl-calculator/currency.py:486
+#: usr/lib/xl-calculator/currency.py:498
 msgid "Auto refresh off."
 msgstr "Automatische Aktualisierung aus."
 
-#: usr/lib/xl-calculator/currency.py:489
+#: usr/lib/xl-calculator/currency.py:501
 #, python-brace-format
 msgid "Auto refresh on, every day, also when xl-Calculator is closed."
 msgid_plural ""
@@ -770,11 +774,11 @@ msgstr[1] ""
 "Automatische Aktualisierung an, alle {days} Tage, auch wenn xl-Calculator "
 "geschlossen ist."
 
-#: usr/lib/xl-calculator/currency.py:491 usr/lib/xl-calculator/currency.py:494
+#: usr/lib/xl-calculator/currency.py:503 usr/lib/xl-calculator/currency.py:506
 msgid "Change how often in Edit → Preferences."
 msgstr "Wie oft, legen Sie unter Bearbeiten → Einstellungen fest."
 
-#: usr/lib/xl-calculator/currency.py:492
+#: usr/lib/xl-calculator/currency.py:504
 #, python-brace-format
 msgid "Auto refresh on, every day while xl-Calculator is open."
 msgid_plural "Auto refresh on, every {days} days while xl-Calculator is open."
@@ -785,116 +789,160 @@ msgstr[1] ""
 "Automatische Aktualisierung an, alle {days} Tage, solange xl-Calculator "
 "geöffnet ist."
 
-#: usr/lib/xl-calculator/currency.py:527
+#: usr/lib/xl-calculator/currency.py:539
 msgid "Downloading exchange rates…"
 msgstr "Wechselkurse werden heruntergeladen …"
 
-#: usr/lib/xl-calculator/currency.py:530
+#: usr/lib/xl-calculator/currency.py:542
 msgid "Couldn't reach the European Central Bank."
 msgstr "Die Europäische Zentralbank ist nicht erreichbar."
 
-#: usr/lib/xl-calculator/currency.py:531
+#: usr/lib/xl-calculator/currency.py:543
 msgid "Check the internet connection, then click Download Rates again."
 msgstr ""
 "Prüfen Sie die Internetverbindung und klicken Sie erneut auf „Kurse "
 "herunterladen“."
 
-#: usr/lib/xl-calculator/currency.py:532
+#: usr/lib/xl-calculator/currency.py:544
 msgid "Exchange rates come from central banks and the UN Treasury."
 msgstr "Die Wechselkurse stammen von Zentralbanken und dem UN-Schatzamt."
 
-#: usr/lib/xl-calculator/currency.py:533
+#: usr/lib/xl-calculator/currency.py:545
 msgid "Click Download Rates to get today's rates."
 msgstr ""
 "Klicken Sie auf „Kurse herunterladen“, um die heutigen Kurse zu erhalten."
 
-#: usr/lib/xl-calculator/currency.py:540
+#: usr/lib/xl-calculator/currency.py:552
 #, python-brace-format
 msgid "Couldn't download new rates. Using the rates from {date}."
 msgstr ""
 "Neue Kurse konnten nicht geladen werden. Es gelten die Kurse vom {date}."
 
-#: usr/lib/xl-calculator/currency.py:549
+#: usr/lib/xl-calculator/currency.py:555
+msgid "Couldn't download the UN Treasury's rates, which most currencies need."
+msgstr ""
+"Die Kurse des UN-Treasury konnten nicht geladen werden; die meisten "
+"Währungen brauchen sie."
+
+#: usr/lib/xl-calculator/currency.py:563
 #, python-brace-format
 msgid "European Central Bank rates, {date}"
 msgstr "Kurse der Europäischen Zentralbank, {date}"
 
-#: usr/lib/xl-calculator/currency.py:551
+#: usr/lib/xl-calculator/currency.py:565
 #, python-brace-format
 msgid "European Central Bank, {date}"
 msgstr "Europäische Zentralbank, {date}"
 
-#: usr/lib/xl-calculator/currency.py:552
+#: usr/lib/xl-calculator/currency.py:566
 #, python-brace-format
 msgid "UN Treasury, {date}"
 msgstr "UN-Schatzamt, {date}"
 
-#: usr/lib/xl-calculator/currency.py:553
+#: usr/lib/xl-calculator/currency.py:567
 #, python-brace-format
 msgid "Bank of Canada, {date}"
 msgstr "Bank of Canada, {date}"
 
-#: usr/lib/xl-calculator/currency.py:555
+#: usr/lib/xl-calculator/currency.py:569
 #, python-brace-format
 msgid "UN Treasury operational rates, {date}"
 msgstr "Operative Kurse des UN-Schatzamts, {date}"
 
-#: usr/lib/xl-calculator/currency.py:557
+#: usr/lib/xl-calculator/currency.py:571
 #, python-brace-format
 msgid "Bank of Canada rates, {date}"
 msgstr "Kurse der Bank of Canada, {date}"
 
 #. Translators: the sources of the two rates, each with its date, such as
 #. "Rates: UN Treasury, Nov 15, 2026 · European Central Bank, Nov 17, 2026"
-#: usr/lib/xl-calculator/currency.py:560
+#: usr/lib/xl-calculator/currency.py:574
 #, python-brace-format
 msgid "Rates: {sources}"
 msgstr "Kurse: {sources}"
 
-#: usr/lib/xl-calculator/currency_chooser.py:19
+#: usr/lib/xl-calculator/currency_chooser.py:20
 msgid "UN Treasury, monthly"
 msgstr "UN-Schatzamt, monatlich"
 
-#: usr/lib/xl-calculator/currency_chooser.py:21
+#: usr/lib/xl-calculator/currency_chooser.py:22
 msgid "Bank of Canada, daily"
 msgstr "Bank of Canada, täglich"
 
-#: usr/lib/xl-calculator/currency_chooser.py:22
+#: usr/lib/xl-calculator/currency_chooser.py:23
 msgid "European Central Bank, daily"
 msgstr "Europäische Zentralbank, täglich"
 
-#: usr/lib/xl-calculator/currency_chooser.py:29
+#: usr/lib/xl-calculator/currency_chooser.py:30
 msgid "Currencies in the Menus"
 msgstr "Währungen in den Menüs"
 
-#: usr/lib/xl-calculator/currency_chooser.py:38
+#: usr/lib/xl-calculator/currency_chooser.py:39
 msgid "Tick the currencies to show in the Currency Converter's menus."
 msgstr ""
 "Haken Sie die Währungen an, die die Menüs des Währungsrechners zeigen sollen."
 
-#: usr/lib/xl-calculator/currency_chooser.py:41
+#: usr/lib/xl-calculator/currency_chooser.py:42
 msgid "Search by name or code"
 msgstr "Nach Name oder Code suchen"
 
-#: usr/lib/xl-calculator/currency_chooser.py:72
-msgid "More currencies appear here once rates have been downloaded."
-msgstr "Weitere Währungen erscheinen hier, sobald Kurse heruntergeladen sind."
-
-#: usr/lib/xl-calculator/currency_chooser.py:79
+#: usr/lib/xl-calculator/currency_chooser.py:74
 msgid "Common Currencies"
 msgstr "Gängige Währungen"
 
-#: usr/lib/xl-calculator/currency_chooser.py:80
+#: usr/lib/xl-calculator/currency_chooser.py:75
 msgid "Show the most traded currencies and your own, as at first"
 msgstr "Die meistgehandelten Währungen und Ihre eigene zeigen, wie am Anfang"
 
-#: usr/lib/xl-calculator/currency_chooser.py:82
+#: usr/lib/xl-calculator/currency_chooser.py:77
 #: usr/lib/xl-calculator/preferences.py:70
 #: usr/lib/xl-calculator/printing.py:146 usr/lib/xl-calculator/window.py:179
 msgid "Close"
 msgstr "Schließen"
 
-#: usr/lib/xl-calculator/currency_chooser.py:111
+#: usr/lib/xl-calculator/currency_chooser.py:123
+msgid ""
+"Most currencies come from the UN Treasury's rates, downloaded with the "
+"central banks'."
+msgstr ""
+"Die meisten Währungen stammen aus den Kursen des UN-Treasury, die mit denen "
+"der Zentralbanken geladen werden."
+
+#: usr/lib/xl-calculator/currency_chooser.py:126
+msgid ""
+"Couldn't download the UN Treasury's rates, which most currencies come from. "
+"Check the internet connection, then try again."
+msgstr ""
+"Die Kurse des UN-Treasury, aus denen die meisten Währungen stammen, konnten "
+"nicht geladen werden. Prüfen Sie die Internetverbindung und versuchen Sie es "
+"erneut."
+
+#: usr/lib/xl-calculator/currency_chooser.py:130
+msgid ""
+"About 120 more currencies come from the UN Treasury's rates, which haven't "
+"been downloaded yet."
+msgstr ""
+"Etwa 120 weitere Währungen stammen aus den Kursen des UN-Treasury, die noch "
+"nicht geladen wurden."
+
+#: usr/lib/xl-calculator/currency_chooser.py:134
+msgid "Downloading…"
+msgstr "Wird geladen …"
+
+#: usr/lib/xl-calculator/currency_chooser.py:156
+#, python-brace-format
+msgid ""
+"The {currency} ({code}) was replaced by the euro on {date}, so no bank "
+"publishes a rate for it any more."
+msgstr ""
+"{currency} ({code}) wurde am {date} durch den Euro ersetzt; keine Bank "
+"veröffentlicht mehr einen Kurs dafür."
+
+#: usr/lib/xl-calculator/currency_chooser.py:161
+msgid "No currency matches."
+msgstr "Keine Währung passt."
+
+#: usr/lib/xl-calculator/currency_chooser.py:182
 #, python-brace-format
 msgid "{count} of {total} currencies in the menus"
 msgid_plural "{count} of {total} currencies in the menus"
