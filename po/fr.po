@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xl-Calculator 0.9.2\n"
 "Report-Msgid-Bugs-To: https://github.com/xlcheese/xlcalculator/issues\n"
-"POT-Creation-Date: 2026-12-04 22:40+0000\n"
+"POT-Creation-Date: 2026-12-26 03:14+0000\n"
 "PO-Revision-Date: 2026-10-31 04:29+0000\n"
 "Last-Translator: Draft by Claude (needs native review)\n"
 "Language-Team: French\n"
@@ -37,98 +37,98 @@ msgstr "Saisie non valide"
 msgid "Calculation Error"
 msgstr "Erreur de calcul"
 
-#: usr/lib/xl-calculator/buffet.py:258
+#: usr/lib/xl-calculator/buffet.py:263
 #, python-brace-format
 msgid "Shortcut: {shortcut}"
 msgstr "Raccourci : {shortcut}"
 
-#: usr/lib/xl-calculator/buffet.py:504
+#: usr/lib/xl-calculator/buffet.py:511
 msgid "Close the menu"
 msgstr "Fermer le menu"
 
-#: usr/lib/xl-calculator/buffet.py:1283
+#: usr/lib/xl-calculator/buffet.py:1322
 #: usr/lib/xl-calculator/documentation.py:244
 #: usr/lib/xl-calculator/window.py:208
 msgid "Preferences"
 msgstr "Préférences"
 
-#: usr/lib/xl-calculator/buffet.py:1286
+#: usr/lib/xl-calculator/buffet.py:1325
 msgid "_Close"
 msgstr "Fer_mer"
 
-#: usr/lib/xl-calculator/buffet.py:1302
+#: usr/lib/xl-calculator/buffet.py:1341
 #: usr/lib/xl-calculator/preferences.py:237
 msgid "menus per row"
 msgstr "menus par ligne"
 
-#: usr/lib/xl-calculator/buffet.py:1303 usr/lib/xl-calculator/menus.py:38
+#: usr/lib/xl-calculator/buffet.py:1342 usr/lib/xl-calculator/menus.py:47
 msgid "Menu layout"
 msgstr "Disposition des menus"
 
-#: usr/lib/xl-calculator/buffet.py:1304 usr/lib/xl-calculator/menus.py:39
+#: usr/lib/xl-calculator/buffet.py:1343 usr/lib/xl-calculator/menus.py:48
 msgid "One row, then _equal rows"
 msgstr "Une ligne, puis des lignes _égales"
 
-#: usr/lib/xl-calculator/buffet.py:1305 usr/lib/xl-calculator/menus.py:40
+#: usr/lib/xl-calculator/buffet.py:1344 usr/lib/xl-calculator/menus.py:49
 msgid "If one row doesn't fit, as few rows as fit, with as many menus in each"
 msgstr ""
 "Si une ligne ne suffit pas, le moins de lignes possible, avec autant de "
 "menus dans chacune"
 
-#: usr/lib/xl-calculator/buffet.py:1306 usr/lib/xl-calculator/menus.py:41
+#: usr/lib/xl-calculator/buffet.py:1345 usr/lib/xl-calculator/menus.py:50
 msgid "One row, then fi_ll each row"
 msgstr "Une ligne, puis _remplir chaque ligne"
 
-#: usr/lib/xl-calculator/buffet.py:1307 usr/lib/xl-calculator/menus.py:42
+#: usr/lib/xl-calculator/buffet.py:1346 usr/lib/xl-calculator/menus.py:51
 msgid "If one row doesn't fit, as many menus in each row as fit"
 msgstr ""
 "Si une ligne ne suffit pas, autant de menus que possible dans chaque ligne"
 
-#: usr/lib/xl-calculator/buffet.py:1308 usr/lib/xl-calculator/menus.py:43
+#: usr/lib/xl-calculator/buffet.py:1347 usr/lib/xl-calculator/menus.py:52
 msgid "T_wo rows"
 msgstr "_Deux lignes"
 
-#: usr/lib/xl-calculator/buffet.py:1308 usr/lib/xl-calculator/menus.py:43
+#: usr/lib/xl-calculator/buffet.py:1347 usr/lib/xl-calculator/menus.py:52
 msgid "More rows only if two don't fit"
 msgstr "Plus de lignes seulement si deux ne suffisent pas"
 
-#: usr/lib/xl-calculator/buffet.py:1309 usr/lib/xl-calculator/menus.py:44
+#: usr/lib/xl-calculator/buffet.py:1348 usr/lib/xl-calculator/menus.py:53
 msgid "_Fixed:"
 msgstr "_Fixe :"
 
-#: usr/lib/xl-calculator/buffet.py:1309 usr/lib/xl-calculator/menus.py:44
+#: usr/lib/xl-calculator/buffet.py:1348 usr/lib/xl-calculator/menus.py:53
 msgid "Always the same number of menus in each row"
 msgstr "Toujours le même nombre de menus par ligne"
 
-#: usr/lib/xl-calculator/buffet.py:1311 usr/lib/xl-calculator/menus.py:45
+#: usr/lib/xl-calculator/buffet.py:1350 usr/lib/xl-calculator/menus.py:54
 msgid "Row width"
 msgstr "Largeur des lignes"
 
-#: usr/lib/xl-calculator/buffet.py:1312 usr/lib/xl-calculator/menus.py:46
+#: usr/lib/xl-calculator/buffet.py:1351 usr/lib/xl-calculator/menus.py:55
 msgid "The application's win_dow"
 msgstr "La fe_nêtre de l'application"
 
-#: usr/lib/xl-calculator/buffet.py:1313 usr/lib/xl-calculator/menus.py:46
+#: usr/lib/xl-calculator/buffet.py:1352 usr/lib/xl-calculator/menus.py:55
 msgid "The menu stays inside the window when it can"
 msgstr "Le menu reste dans la fenêtre quand c'est possible"
 
-#: usr/lib/xl-calculator/buffet.py:1314 usr/lib/xl-calculator/menus.py:47
+#: usr/lib/xl-calculator/buffet.py:1353 usr/lib/xl-calculator/menus.py:56
 msgid "The scree_n"
 msgstr "L'écr_an"
 
-#: usr/lib/xl-calculator/buffet.py:1314 usr/lib/xl-calculator/menus.py:47
+#: usr/lib/xl-calculator/buffet.py:1353 usr/lib/xl-calculator/menus.py:56
 msgid "Wider rows, so fewer of them"
 msgstr "Des lignes plus larges, donc moins nombreuses"
 
-#: usr/lib/xl-calculator/buffet.py:1316 usr/lib/xl-calculator/menus.py:48
+#: usr/lib/xl-calculator/buffet.py:1355 usr/lib/xl-calculator/menus.py:57
 msgid "When there's no room below the title bar"
 msgstr "Quand il n'y a pas de place sous la barre de titre"
 
-#: usr/lib/xl-calculator/buffet.py:1317 usr/lib/xl-calculator/menus.py:49
+#: usr/lib/xl-calculator/buffet.py:1356 usr/lib/xl-calculator/menus.py:58
 msgid "Move the _menu up"
 msgstr "Monter le men_u"
 
-#: usr/lib/xl-calculator/buffet.py:1317 usr/lib/xl-calculator/menus.py:49
+#: usr/lib/xl-calculator/buffet.py:1356 usr/lib/xl-calculator/menus.py:58
 msgid ""
 "Above the title bar, or over it,\n"
 "with the rows as they are"
@@ -136,11 +136,11 @@ msgstr ""
 "Au-dessus de la barre de titre, ou par-dessus,\n"
 "avec les lignes telles quelles"
 
-#: usr/lib/xl-calculator/buffet.py:1318 usr/lib/xl-calculator/menus.py:50
+#: usr/lib/xl-calculator/buffet.py:1357 usr/lib/xl-calculator/menus.py:59
 msgid "Change the _rows to fit"
 msgstr "Changer les _lignes pour tenir"
 
-#: usr/lib/xl-calculator/buffet.py:1318 usr/lib/xl-calculator/menus.py:50
+#: usr/lib/xl-calculator/buffet.py:1357 usr/lib/xl-calculator/menus.py:59
 msgid ""
 "Below the title bar,\n"
 "with fewer, wider rows"
@@ -148,15 +148,15 @@ msgstr ""
 "Sous la barre de titre,\n"
 "avec moins de lignes, plus larges"
 
-#: usr/lib/xl-calculator/buffet.py:1320 usr/lib/xl-calculator/menus.py:51
+#: usr/lib/xl-calculator/buffet.py:1359 usr/lib/xl-calculator/menus.py:60
 msgid "Rows"
 msgstr "Lignes"
 
-#: usr/lib/xl-calculator/buffet.py:1321 usr/lib/xl-calculator/menus.py:52
+#: usr/lib/xl-calculator/buffet.py:1360 usr/lib/xl-calculator/menus.py:61
 msgid "Lined _up"
 msgstr "Al_ignées"
 
-#: usr/lib/xl-calculator/buffet.py:1321 usr/lib/xl-calculator/menus.py:52
+#: usr/lib/xl-calculator/buffet.py:1360 usr/lib/xl-calculator/menus.py:61
 msgid ""
 "Each row starts at the same height,\n"
 "with a line between rows"
@@ -164,11 +164,11 @@ msgstr ""
 "Chaque ligne commence à la même hauteur,\n"
 "avec un trait entre les lignes"
 
-#: usr/lib/xl-calculator/buffet.py:1322 usr/lib/xl-calculator/menus.py:53
+#: usr/lib/xl-calculator/buffet.py:1361 usr/lib/xl-calculator/menus.py:62
 msgid "Stac_ked up"
 msgstr "Em_pilées"
 
-#: usr/lib/xl-calculator/buffet.py:1322 usr/lib/xl-calculator/menus.py:53
+#: usr/lib/xl-calculator/buffet.py:1361 usr/lib/xl-calculator/menus.py:62
 msgid ""
 "Each menu right under the one above it:\n"
 "shorter, but busier"
@@ -176,35 +176,47 @@ msgstr ""
 "Chaque menu juste sous celui du dessus :\n"
 "plus court, mais plus chargé"
 
-#: usr/lib/xl-calculator/buffet.py:1324 usr/lib/xl-calculator/menus.py:54
+#: usr/lib/xl-calculator/buffet.py:1362 usr/lib/xl-calculator/menus.py:63
+msgid "Stacked up, _packed"
+msgstr "Empilées, _tassées"
+
+#: usr/lib/xl-calculator/buffet.py:1363 usr/lib/xl-calculator/menus.py:64
+msgid ""
+"Each menu under the shortest column so far:\n"
+"shorter still, in a looser order"
+msgstr ""
+"Chaque menu sous la colonne la plus courte :\n"
+"encore plus court, dans un ordre plus libre"
+
+#: usr/lib/xl-calculator/buffet.py:1365 usr/lib/xl-calculator/menus.py:65
 msgid "Keyboard shortcuts"
 msgstr "Raccourcis clavier"
 
-#: usr/lib/xl-calculator/buffet.py:1325 usr/lib/xl-calculator/menus.py:55
+#: usr/lib/xl-calculator/buffet.py:1366 usr/lib/xl-calculator/menus.py:66
 msgid "_Show next to each item"
 msgstr "Affic_her à côté de chaque élément"
 
-#: usr/lib/xl-calculator/buffet.py:1325 usr/lib/xl-calculator/menus.py:55
+#: usr/lib/xl-calculator/buffet.py:1366 usr/lib/xl-calculator/menus.py:66
 msgid "As in other menus"
 msgstr "Comme dans les autres menus"
 
-#: usr/lib/xl-calculator/buffet.py:1326 usr/lib/xl-calculator/menus.py:56
+#: usr/lib/xl-calculator/buffet.py:1367 usr/lib/xl-calculator/menus.py:67
 msgid "Show in a _tooltip"
 msgstr "Afficher dans une info-_bulle"
 
-#: usr/lib/xl-calculator/buffet.py:1327 usr/lib/xl-calculator/menus.py:56
+#: usr/lib/xl-calculator/buffet.py:1368 usr/lib/xl-calculator/menus.py:67
 msgid "Narrower menus: point at an item to see its shortcut"
 msgstr "Menus plus étroits : pointez un élément pour voir son raccourci"
 
-#: usr/lib/xl-calculator/buffet.py:1328 usr/lib/xl-calculator/menus.py:57
+#: usr/lib/xl-calculator/buffet.py:1369 usr/lib/xl-calculator/menus.py:68
 msgid "_Hide"
 msgstr "Mas_quer"
 
-#: usr/lib/xl-calculator/buffet.py:1328 usr/lib/xl-calculator/menus.py:57
+#: usr/lib/xl-calculator/buffet.py:1369 usr/lib/xl-calculator/menus.py:68
 msgid "The narrowest menus"
 msgstr "Les menus les plus étroits"
 
-#: usr/lib/xl-calculator/buffet.py:1345
+#: usr/lib/xl-calculator/buffet.py:1386
 msgid "Chosen the first time this menu opens, from how many menus there are"
 msgstr "Choisi à la première ouverture de ce menu, selon le nombre de menus"
 
@@ -1137,13 +1149,13 @@ msgstr ""
 #: usr/lib/xl-calculator/documentation.py:92
 msgid ""
 "<b>The menu</b>\n"
-"The button at the right of the title bar opens the Buffet menu: every menu "
-"at once, side by side. F10 opens it too, and Alt with a menu's underlined "
+"The button at the left of the title bar opens the Buffet menu: every menu at "
+"once, side by side. F10 opens it too, and Alt with a menu's underlined "
 "letter opens it at that menu, such as Alt+V for View. Preferences → Menu "
 "changes how it looks, or brings back a menu bar."
 msgstr ""
 "<b>Le menu</b>\n"
-"Le bouton à droite de la barre de titre ouvre le menu Buffet : tous les "
+"Le bouton à gauche de la barre de titre ouvre le menu Buffet : tous les "
 "menus à la fois, côte à côte. F10 l’ouvre aussi, et Alt avec la lettre "
 "soulignée d’un menu l’ouvre sur ce menu, par exemple Alt+A pour Affichage. "
 "Préférences → Menu change son apparence, ou remet une barre de menus."
@@ -1921,21 +1933,21 @@ msgstr "Menu"
 msgid ""
 "  • <b>Buffet menu:</b> Every menu at once, from a button in the title bar "
 "(default on). Switched off, xl-Calculator has a menu bar instead.\n"
-"  • <b>Menu layout</b>, <b>Menus per row</b>, <b>Row width</b>, <b>When "
-"there's no room below the title bar</b>, <b>Rows</b>, and <b>Keyboard "
-"shortcuts:</b> How the Buffet menu lays out its menus. Each choice is "
-"explained under its name. They start as two menus per row, as wide as the "
-"window, stacked up, with the shortcuts next to the items."
+"  • <b>Buffet button</b>, <b>Menu layout</b>, <b>Menus per row</b>, <b>Row "
+"width</b>, <b>When there's no room below the title bar</b>, <b>Rows</b>, and "
+"<b>Keyboard shortcuts:</b> How the Buffet menu lays out its menus. Each "
+"choice is explained under its name. They start as two menus per row, as wide "
+"as the window, stacked up, with the shortcuts next to the items."
 msgstr ""
 "  • <b>Menu Buffet :</b> Tous les menus à la fois, depuis un bouton dans la "
 "barre de titre (activé par défaut). Désactivé, xl-Calculator a une barre de "
 "menus à la place.\n"
-"  • <b>Disposition des menus</b>, <b>Menus par ligne</b>, <b>Largeur des "
-"lignes</b>, <b>Quand il n'y a pas de place sous la barre de titre</b>, "
-"<b>Lignes</b> et <b>Raccourcis clavier :</b> La façon dont le menu Buffet "
-"dispose ses menus. Chaque choix est expliqué sous son nom. Au départ : deux "
-"menus par ligne, aussi larges que la fenêtre, empilés, avec les raccourcis à "
-"côté des éléments."
+"  • <b>Bouton Buffet</b>, <b>Disposition des menus</b>, <b>Menus par ligne</"
+"b>, <b>Largeur des lignes</b>, <b>Quand il n'y a pas de place sous la barre "
+"de titre</b>, <b>Lignes</b> et <b>Raccourcis clavier :</b> La façon dont le "
+"menu Buffet dispose ses menus. Chaque choix est expliqué sous son nom. Au "
+"départ : deux menus par ligne, aussi larges que la fenêtre, empilés, avec "
+"les raccourcis à côté des éléments."
 
 #: usr/lib/xl-calculator/documentation.py:268
 msgid ""
@@ -2077,7 +2089,27 @@ msgstr "Cliquez pour réutiliser ce calcul"
 msgid "Click to use this number"
 msgstr "Cliquez pour utiliser ce nombre"
 
-#: usr/lib/xl-calculator/menus.py:121
+#: usr/lib/xl-calculator/menus.py:44
+msgid "Buffet button"
+msgstr "Bouton Buffet"
+
+#: usr/lib/xl-calculator/menus.py:45
+msgid "At the far left"
+msgstr "Tout à gauche"
+
+#: usr/lib/xl-calculator/menus.py:45
+msgid "Where a menu bar's first menu would be"
+msgstr "Là où serait le premier menu d’une barre de menus"
+
+#: usr/lib/xl-calculator/menus.py:46
+msgid "On the right"
+msgstr "À droite"
+
+#: usr/lib/xl-calculator/menus.py:46
+msgid "Next to the window's buttons"
+msgstr "À côté des boutons de la fenêtre"
+
+#: usr/lib/xl-calculator/menus.py:139
 msgid "Menu (F10)"
 msgstr "Menu (F10)"
 

@@ -30,13 +30,14 @@ shortcuts.
 
 ## The Buffet menu
 
-The button at the right of the title bar (or **F10**) shows every menu at once,
+The button at the left of the title bar (or **F10**) shows every menu at once,
 side by side, with the keyboard shortcuts next to the items. **Alt** and a menu's
 underlined letter opens it at that menu: Alt+V for View. The modes are in the
 title instead, one click away, and the title bar's close button (or Ctrl+W, and
-Ctrl+Q for every window) closes the window. **Edit → Preferences → Menu** sets
-how the Buffet menu lays out its menus, or switches back to a classic menu bar,
-with Mode, Close and Quit in its menus.
+Ctrl+Q for every window) closes the window. **Edit → Preferences → Menu** moves
+the button to the right if you prefer, sets how the Buffet menu lays out its
+menus, or switches back to a classic menu bar, with Mode, Close and Quit in its
+menus.
 
 On a Wayland desktop, xl-Calculator runs through XWayland, so that the Buffet menu
 can place itself. **Wayland pop-ups (experimental)**, in the same place, opens it

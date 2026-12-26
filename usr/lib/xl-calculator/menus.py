@@ -18,6 +18,12 @@ import buffet
 from gi.repository import Gdk, GLib, Gtk
 from i18n import N_, _
 
+# Where the Buffet button is in the header bar: at the far left, where a menu bar's first menu would be (the
+# default), or on the right, next to the window's buttons. Saved only once it's chosen, so that a later change
+# of the default reaches everyone who never chose.
+BUTTON_START, BUTTON_END = "start", "end"
+DEFAULT_BUTTON_SIDE = BUTTON_START
+
 # How the Buffet menu looks to start with (see buffet.py): two menus in each row, as wide as the
 # window, stacked up, with the shortcuts next to the items
 BUFFET_DEFAULTS = {"layout": buffet.LAYOUT_FIXED, "per-row": 2, "width": buffet.WIDTH_WINDOW,
@@ -27,7 +33,7 @@ BUFFET_CHOICES = {
     "layout": (buffet.LAYOUT_EQUAL, buffet.LAYOUT_FILL, buffet.LAYOUT_TWO_ROWS, buffet.LAYOUT_FIXED),
     "width": (buffet.WIDTH_WINDOW, buffet.WIDTH_SCREEN),
     "no-room": (buffet.NO_ROOM_MOVE, buffet.NO_ROOM_ROWS),
-    "rows": (buffet.ROWS_LINED, buffet.ROWS_STACKED),
+    "rows": (buffet.ROWS_LINED, buffet.ROWS_STACKED, buffet.ROWS_PACKED),
     "shortcuts": (buffet.SHORTCUTS_SHOW, buffet.SHORTCUTS_TOOLTIP, buffet.SHORTCUTS_HIDE),
 }
 MENU_COUNT = 5      # File, Edit, View, Mode, Help: the most menus a row can have
@@ -35,6 +41,9 @@ MENU_COUNT = 5      # File, Edit, View, Mode, Help: the most menus a row can hav
 # Preferences → Menu: each setting, its name, and its choices with a note about each. The words are
 # Buffet Menu's own (see buffet.PreferencesDialog), so its translations serve here too.
 BUFFET_OPTIONS = (
+    ("button-side", N_("Buffet button"), (
+        (BUTTON_START, N_("At the far left"), N_("Where a menu bar's first menu would be")),
+        (BUTTON_END, N_("On the right"), N_("Next to the window's buttons")))),
     ("layout", N_("Menu layout"), (
         (buffet.LAYOUT_EQUAL, N_("One row, then _equal rows"),
          N_("If one row doesn't fit, as few rows as fit, with as many menus in each")),
@@ -50,7 +59,9 @@ BUFFET_OPTIONS = (
         (buffet.NO_ROOM_ROWS, N_("Change the _rows to fit"), N_("Below the title bar,\nwith fewer, wider rows")))),
     ("rows", N_("Rows"), (
         (buffet.ROWS_LINED, N_("Lined _up"), N_("Each row starts at the same height,\nwith a line between rows")),
-        (buffet.ROWS_STACKED, N_("Stac_ked up"), N_("Each menu right under the one above it:\nshorter, but busier")))),
+        (buffet.ROWS_STACKED, N_("Stac_ked up"), N_("Each menu right under the one above it:\nshorter, but busier")),
+        (buffet.ROWS_PACKED, N_("Stacked up, _packed"),
+         N_("Each menu under the shortest column so far:\nshorter still, in a looser order")))),
     ("shortcuts", N_("Keyboard shortcuts"), (
         (buffet.SHORTCUTS_SHOW, N_("_Show next to each item"), N_("As in other menus")),
         (buffet.SHORTCUTS_TOOLTIP, N_("Show in a _tooltip"), N_("Narrower menus: point at an item to see its shortcut")),
@@ -94,9 +105,16 @@ def checked_buffet_settings(saved):
             if saved.get(key) in choices:
                 settings[key] = saved[key]
         per_row = saved.get("per-row")
-        if isinstance(per_row, int) and 1 <= per_row <= MENU_COUNT:
+        if isinstance(per_row, int) and not isinstance(per_row, bool) and 1 <= per_row <= MENU_COUNT:
             settings["per-row"] = per_row
+        if saved.get("button-side") in (BUTTON_START, BUTTON_END):
+            settings["button-side"] = saved["button-side"]      # only once chosen: see DEFAULT_BUTTON_SIDE
     return settings
+
+
+def buffet_setting(settings, key):
+    """A Buffet menu setting, or its default: the button's side is only saved once it's chosen."""
+    return settings.get(key, DEFAULT_BUTTON_SIDE if key == "button-side" else BUFFET_DEFAULTS.get(key))
 
 
 class BuffetMenuBar:
@@ -121,7 +139,10 @@ class BuffetMenuBar:
         self.buffet_button = Gtk.ToggleButton(tooltip_text=_("Menu (F10)"), focus_on_click=False)
         self.buffet_button.set_image(Gtk.Image.new_from_icon_name("buffet-menu-symbolic", Gtk.IconSize.BUTTON))
         self.buffet_button.connect("toggled", self.on_buffet_toggled)
-        self.header.pack_end(self.buffet_button)
+        if buffet_setting(self.buffet_settings, "button-side") == BUTTON_START:
+            self.header.pack_start(self.buffet_button)
+        else:
+            self.header.pack_end(self.buffet_button)
         self.header.set_custom_title(self.make_mode_title())
         self.header.show_all()
         self.apply_menu_style()
@@ -321,7 +342,18 @@ class BuffetMenuBar:
         self.apply_buffet_settings()
         self.buffet.set_disabled(disabled)
 
+    def apply_button_side(self):
+        """Moves the Buffet button to its side of the header bar, first on that side, and the menu with it."""
+        at_start = buffet_setting(self.buffet_settings, "button-side") == BUTTON_START
+        pack_type = Gtk.PackType.START if at_start else Gtk.PackType.END
+        if self.header.child_get_property(self.buffet_button, "pack-type") != pack_type:
+            self.header.child_set_property(self.buffet_button, "pack-type", pack_type)
+            self.header.child_set_property(self.buffet_button, "position", 0)
+        if self.buffet is not None:
+            self.buffet.button_at_start = at_start
+
     def apply_buffet_settings(self):
+        self.apply_button_side()
         if self.buffet is None:
             return
         settings = self.buffet_settings
@@ -393,7 +425,10 @@ class BuffetMenuBar:
                 window.sync_preferences()
 
     def set_buffet_setting(self, key, value, everywhere=True):
-        self.buffet_settings[key] = value
+        if value is None:
+            self.buffet_settings.pop(key, None)      # back to its default, unsaved (the button's side)
+        else:
+            self.buffet_settings[key] = value
         self.apply_buffet_settings()
         self.save_window_settings()
         if everywhere:

@@ -17,7 +17,7 @@ from currency import (DEFAULT_INTERVAL, MAX_INTERVAL, Rates, background_refresh_
 from engine import DEFAULT_DECIMALS, MAX_DECIMALS, NUMBER_FORMAT, format_number, mpmath
 from history import SavedHistory
 from buffet import LAYOUT_FIXED
-from menus import BUFFET_DEFAULTS, BUFFET_OPTIONS, MENU_COUNT, choice_label, choice_note, wayland_session
+from menus import BUFFET_DEFAULTS, BUFFET_OPTIONS, MENU_COUNT, buffet_setting, choice_label, choice_note, wayland_session
 from buffet import on_wayland
 
 
@@ -283,7 +283,7 @@ class PreferencesWindow(Gtk.Window):
                                   else _("Off: a menu bar under the title bar."))
         for key, title, choices in BUFFET_OPTIONS:
             values = [value for value, label, note in choices]
-            index = values.index(c.buffet_settings[key])
+            index = values.index(buffet_setting(c.buffet_settings, key))
             self.buffet_combos[key].set_active(index)
             self.buffet_hints[key].set_text(choice_note(choices[index][2]))
         for line in self.buffet_lines:
@@ -455,4 +455,5 @@ class PreferencesActions:
         self.set_wayland_menu(False)
         for key, value in BUFFET_DEFAULTS.items():
             self.set_buffet_setting(key, value)
+        self.set_buffet_setting("button-side", None)    # its default, unsaved, as for someone who never chose
         self.sync_preferences()

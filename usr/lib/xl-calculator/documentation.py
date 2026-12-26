@@ -90,7 +90,7 @@ HELP_PAGES = (
         _("<b>Window size and text size</b>\n"
           "Stretch the history taller and every mode keeps that height. Each mode remembers its own width. <b>View → Larger Font</b>, <b>Smaller Font</b>, and <b>Reset Font Size</b> change the text size, and <b>View → Reset View</b> returns to the original window size."),
         _("<b>The menu</b>\n"
-          "The button at the right of the title bar opens the Buffet menu: every menu at once, side by side. F10 opens it too, and Alt with a menu's underlined letter opens it at that menu, such as Alt+V for View. Preferences → Menu changes how it looks, or brings back a menu bar."),
+          "The button at the left of the title bar opens the Buffet menu: every menu at once, side by side. F10 opens it too, and Alt with a menu's underlined letter opens it at that menu, such as Alt+V for View. Preferences → Menu changes how it looks, or brings back a menu bar."),
         _("<b>The mode</b>\n"
           "The title shows the mode, such as Basic. Click it, or press Alt+M, to choose another mode. To close the window, use the button in the title bar, Ctrl+W, or Ctrl+Q to close every window. With a menu bar instead of the Buffet menu, the modes, Close and Quit are in its menus."),
         _("<b>Preferences</b>\n"
@@ -264,7 +264,7 @@ HELP_PAGES = (
         _("Switch off unused modes to hide them from the Mode menu. At least one mode stays on."),
         section_heading(_("Menu")),
         _("  • <b>Buffet menu:</b> Every menu at once, from a button in the title bar (default on). Switched off, xl-Calculator has a menu bar instead.\n"
-          "  • <b>Menu layout</b>, <b>Menus per row</b>, <b>Row width</b>, <b>When there's no room below the title bar</b>, <b>Rows</b>, and <b>Keyboard shortcuts:</b> How the Buffet menu lays out its menus. Each choice is explained under its name. They start as two menus per row, as wide as the window, stacked up, with the shortcuts next to the items."),
+          "  • <b>Buffet button</b>, <b>Menu layout</b>, <b>Menus per row</b>, <b>Row width</b>, <b>When there's no room below the title bar</b>, <b>Rows</b>, and <b>Keyboard shortcuts:</b> How the Buffet menu lays out its menus. Each choice is explained under its name. They start as two menus per row, as wide as the window, stacked up, with the shortcuts next to the items."),
         _("  • <b>Wayland pop-ups (experimental):</b> On a Wayland desktop, the Buffet menu opens as Wayland pop-ups attached to the window, instead of xl-Calculator running through XWayland. Takes effect the next time xl-Calculator starts."),
     )),
     (N_("Keyboard"), None, SHORTCUTS_PAGE),     # drawn with key caps, like Xed's shortcuts window
