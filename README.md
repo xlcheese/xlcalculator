@@ -148,9 +148,10 @@ flatpak-builder --user --install --force-clean build-dir flatpak/io.github.xlche
 
 ## Translate
 
-xl-Calculator uses gettext. Spanish, French, German, Brazilian Portuguese, and
-Russian are included as drafts that still need a review by native speakers:
-corrections are very welcome.
+xl-Calculator uses gettext. The Swedish translation is by Daniel Nylander.
+Spanish, French, German, Brazilian Portuguese, and Russian are included as
+drafts that still need a review by native speakers: corrections are very
+welcome.
 
 To start a new language, for example Italian:
 

@@ -1110,7 +1110,7 @@ msgid ""
 "The title shows the mode, such as Basic. Click it, or press Alt+M, to choose another mode. To close the window, use the button in the title bar, Ctrl+W, or Ctrl+Q to close every window. With a menu bar instead of the Buffet menu, the modes, Close and Quit are in its menus."
 msgstr ""
 "<b>Läget</b>\n"
-"Namnlisten visar läget, till exempel Grundläggande. Klicka där eller tryck Alt+M för att välja ett annat läge. Stäng fönstret med knappen i namnlisten eller Ctrl+W. Ctrl+Q stänger alla fönster. Med en menyrad i stället för buffémenyn finns lägena, Stäng och Avsluta i menyerna."
+"Namnlisten visar läget, till exempel Grundläggande. Klicka där eller tryck Alt+L för att välja ett annat läge. Stäng fönstret med knappen i namnlisten eller Ctrl+W. Ctrl+Q stänger alla fönster. Med en menyrad i stället för buffémenyn finns lägena, Stäng och Avsluta i menyerna."
 
 #: usr/lib/xl-calculator/documentation.py:96
 msgid ""
