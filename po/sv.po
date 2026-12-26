@@ -1148,7 +1148,7 @@ msgid ""
 msgstr ""
 "<b>Läget</b>\n"
 "Namnlisten visar läget, till exempel Grundläggande. Klicka där eller tryck "
-"Alt+M för att välja ett annat läge. Stäng fönstret med knappen i namnlisten "
+"Alt+L för att välja ett annat läge. Stäng fönstret med knappen i namnlisten "
 "eller Ctrl+W. Ctrl+Q stänger alla fönster. Med en menyrad i stället för "
 "buffémenyn finns lägena, Stäng och Avsluta i menyerna."
 
