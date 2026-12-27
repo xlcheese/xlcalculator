@@ -47,8 +47,10 @@ UN_URL = os.environ.get("XL_CALCULATOR_UN_URL",
 BOC_URL = os.environ.get("XL_CALCULATOR_BOC_URL",
                          None if TESTING else "https://www.bankofcanada.ca/valet/observations/FXTWDCAD/json?recent=1")
 # A daily copy of all three, made on GitHub (github.com/xlcheese/xlrates), for when the bank's site can't be reached
-# (some networks block it): from GitHub's file server, or else through GitHub's own API. Used only if it's at most
-# MIRROR_DAYS old, and checked like a download. XL_CALCULATOR_MIRROR_URLS (space-separated) for the tests.
+# (some networks block it): from GitHub's file server, or else through GitHub's own API. Checked like a download,
+# and used whatever its age (old rates are better than none), but never in place of newer ones already kept; past
+# MIRROR_DAYS, the line under the boxes says it hasn't been updated. XL_CALCULATOR_MIRROR_URLS (space-separated)
+# for the tests.
 MIRROR_URLS = tuple(os.environ.get("XL_CALCULATOR_MIRROR_URLS", "" if TESTING else
                                    "https://raw.githubusercontent.com/xlcheese/xlrates/main/rates.json "
                                    "https://api.github.com/repos/xlcheese/xlrates/contents/rates.json").split())
@@ -185,8 +187,6 @@ def fetch_mirror():
             checked = checked_rates(data) if isinstance(data, dict) else None
             if checked is None:
                 raise ValueError("not a rates file")
-            if (datetime.now() - datetime.strptime(checked["date"], "%Y-%m-%d")).days > MIRROR_DAYS:
-                raise ValueError(f"the copy is from {checked['date']}: too old")
             return data
         except (OSError, ValueError) as failure:
             print(f"Couldn't use the copy of the rates at {url}: {failure}")
@@ -218,9 +218,12 @@ def download_rates():
     except (OSError, ValueError) as error:
         print(f"Couldn't download the European Central Bank's rates: {error}")
         data = from_mirror()
-        if data is None:
+        kept = checked_rates(previous) if previous else None
+        if data is None or (kept is not None and data["date"] < kept["date"]):
+            # Nothing, or a copy older than the rates already kept: those stay, and the converter says why
             raise RatesUnavailable(failure_reason(error)) from error
-        data = dict(data, downloaded=now, via="mirror")     # its own sources and dates, kept as they are
+        # Its own sources and dates, kept as they are, and when the copy was made (to tell an old copy)
+        data = dict(data, downloaded=now, via="mirror", copied=data.get("downloaded", 0))
     else:
         data = {"date": date, "downloaded": now, "rates": {c: str(r) for c, r in rates.items()}}
         for key, url, parse, due in ((UN, UN_URL, parse_un_rates, UN_DAYS * 86400 - 600),
@@ -297,11 +300,17 @@ def checked_rates(data):
 
 
 def mirrored_sources(data):
-    """The sources whose rates came from the copy on GitHub: all of them, or just the UN Treasury's or the Bank of
-    Canada's when only their sites couldn't be reached."""
+    """The sources whose rates came from the copy on GitHub, each with when that copy was made: all of them, or just
+    the UN Treasury's or the Bank of Canada's when only their sites couldn't be reached."""
+    def when(value):
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return 0.0
     if data.get("via") == "mirror":
-        return [ECB, UN, BOC]
-    return [key for key in (UN, BOC) if isinstance(data.get(key), dict) and data[key].get("via") == "mirror"]
+        return {source: when(data.get("copied")) for source in (ECB, UN, BOC)}
+    return {key: when(data[key].get("downloaded")) for key in (UN, BOC)
+            if isinstance(data.get(key), dict) and data[key].get("via") == "mirror"}
 
 
 def load_rates():
@@ -649,10 +658,16 @@ class CurrencyMode:
     def rates_sources_line(data, from_code, to_code):
         """Where this pair's rates come from, and their dates; and when they came through the copy on GitHub."""
         line = CurrencyMode.sources_text(data, from_code, to_code)
-        if set(data.get("mirrored", ())) & rate_sources(data["sources"], from_code, to_code):
-            # Translators: after the sources and dates, when the bank's site couldn't be reached and the rates came
-            # from xl-Calculator's copy of them on GitHub
-            line += " " + _("(copy from GitHub)")
+        used = rate_sources(data["sources"], from_code, to_code)
+        copied = [made for source, made in data.get("mirrored", {}).items() if source in used]
+        if copied:
+            if time.time() - min(copied) > MIRROR_DAYS * 86400:
+                # Translators: as "(copy from GitHub)", when that copy itself hasn't been updated for over a week
+                line += " " + _("(copy from GitHub, not updated recently)")
+            else:
+                # Translators: after the sources and dates, when the bank's site couldn't be reached and the rates
+                # came from xl-Calculator's copy of them on GitHub
+                line += " " + _("(copy from GitHub)")
         return line
 
     @staticmethod

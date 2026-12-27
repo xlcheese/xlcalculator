@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xl-Calculator 0.13\n"
 "Report-Msgid-Bugs-To: https://github.com/xlcheese/xlcalculator/issues\n"
-"POT-Creation-Date: 2026-12-27 16:33+0000\n"
+"POT-Creation-Date: 2026-12-27 16:45+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish\n"
@@ -721,48 +721,48 @@ msgstr "Lägg till eller ta bort valutor…"
 msgid "Can't paste that"
 msgstr "Det går inte att klistra in det där"
 
-#: usr/lib/xl-calculator/currency.py:165
+#: usr/lib/xl-calculator/currency.py:167
 #, python-brace-format
 msgid "the site answered with error {code}"
 msgstr "webbplatsen svarade med fel {code}"
 
-#: usr/lib/xl-calculator/currency.py:167
+#: usr/lib/xl-calculator/currency.py:169
 msgid ""
 "its security certificate wasn't accepted: check the computer's date and time"
 msgstr ""
 "dess säkerhetscertifikat godtogs inte: kontrollera datorns datum och tid"
 
-#: usr/lib/xl-calculator/currency.py:169
+#: usr/lib/xl-calculator/currency.py:171
 msgid "its address couldn't be found"
 msgstr "dess adress kunde inte hittas"
 
-#: usr/lib/xl-calculator/currency.py:171
+#: usr/lib/xl-calculator/currency.py:173
 msgid "it didn't answer"
 msgstr "den svarade inte"
 
-#: usr/lib/xl-calculator/currency.py:173
+#: usr/lib/xl-calculator/currency.py:175
 msgid "the connection was refused or cut off"
 msgstr "anslutningen nekades eller bröts"
 
-#: usr/lib/xl-calculator/currency.py:175
+#: usr/lib/xl-calculator/currency.py:177
 msgid "what came back wasn't a rates file"
 msgstr "det som kom tillbaka var ingen kursfil"
 
-#: usr/lib/xl-calculator/currency.py:176
+#: usr/lib/xl-calculator/currency.py:178
 msgid "the connection failed"
 msgstr "anslutningen misslyckades"
 
 #. Translators: the date of the exchange rates, in Python's strftime format
 #. (%b month, %d day, %Y year), e.g. "Oct 28, 2026"
-#: usr/lib/xl-calculator/currency.py:347
+#: usr/lib/xl-calculator/currency.py:356
 msgid "%b %d, %Y"
 msgstr "%d %b %Y"
 
-#: usr/lib/xl-calculator/currency.py:484
+#: usr/lib/xl-calculator/currency.py:493
 msgid "Exchange the two currencies"
 msgstr "Byt plats på de två valutorna"
 
-#: usr/lib/xl-calculator/currency.py:485
+#: usr/lib/xl-calculator/currency.py:494
 msgid ""
 "Refresh the exchange rates automatically. Change how often in Edit → "
 "Preferences."
@@ -770,27 +770,27 @@ msgstr ""
 "Uppdatera växelkurser automatiskt. Ändra intervallet under Redigera → "
 "Inställningar."
 
-#: usr/lib/xl-calculator/currency.py:486
+#: usr/lib/xl-calculator/currency.py:495
 msgid "Download today's exchange rates"
 msgstr "Hämta dagens växelkurser"
 
-#: usr/lib/xl-calculator/currency.py:545
+#: usr/lib/xl-calculator/currency.py:554
 #: usr/lib/xl-calculator/currency_chooser.py:128
 #: usr/lib/xl-calculator/currency_chooser.py:132
 #: usr/lib/xl-calculator/window.py:47
 msgid "Refresh Rates"
 msgstr "Uppdatera kurser"
 
-#: usr/lib/xl-calculator/currency.py:545
+#: usr/lib/xl-calculator/currency.py:554
 #: usr/lib/xl-calculator/currency_chooser.py:124
 msgid "Download Rates"
 msgstr "Hämta kurser"
 
-#: usr/lib/xl-calculator/currency.py:587
+#: usr/lib/xl-calculator/currency.py:596
 msgid "Auto refresh off."
 msgstr "Automatisk uppdatering avstängd."
 
-#: usr/lib/xl-calculator/currency.py:590
+#: usr/lib/xl-calculator/currency.py:599
 #, python-brace-format
 msgid "Auto refresh on, every day, also when xl-Calculator is closed."
 msgid_plural ""
@@ -799,11 +799,11 @@ msgstr[0] "Automatisk uppdatering varje dag, även när xl-Calculator är stäng
 msgstr[1] ""
 "Automatisk uppdatering var {days}:e dag, även när xl-Calculator är stängd."
 
-#: usr/lib/xl-calculator/currency.py:592 usr/lib/xl-calculator/currency.py:595
+#: usr/lib/xl-calculator/currency.py:601 usr/lib/xl-calculator/currency.py:604
 msgid "Change how often in Edit → Preferences."
 msgstr "Ändra intervallet under Redigera → Inställningar."
 
-#: usr/lib/xl-calculator/currency.py:593
+#: usr/lib/xl-calculator/currency.py:602
 #, python-brace-format
 msgid "Auto refresh on, every day while xl-Calculator is open."
 msgid_plural "Auto refresh on, every {days} days while xl-Calculator is open."
@@ -811,79 +811,84 @@ msgstr[0] "Automatisk uppdatering varje dag medan xl-Calculator är öppen."
 msgstr[1] ""
 "Automatisk uppdatering var {days}:e dag medan xl-Calculator är öppen."
 
-#: usr/lib/xl-calculator/currency.py:628
+#: usr/lib/xl-calculator/currency.py:637
 msgid "Downloading exchange rates…"
 msgstr "Hämtar växelkurser…"
 
 #. Translators: {reason} is why, such as "it didn't answer" or "its address couldn't be found"
-#: usr/lib/xl-calculator/currency.py:632
+#: usr/lib/xl-calculator/currency.py:641
 #, python-brace-format
 msgid "Couldn't reach the European Central Bank: {reason}."
 msgstr "Det gick inte att nå Europeiska centralbanken: {reason}."
 
-#: usr/lib/xl-calculator/currency.py:633
+#: usr/lib/xl-calculator/currency.py:642
 msgid "Check the internet connection, then click Download Rates again."
 msgstr ""
 "Kontrollera internetanslutningen och klicka sedan på Hämta kurser igen."
 
-#: usr/lib/xl-calculator/currency.py:634
+#: usr/lib/xl-calculator/currency.py:643
 msgid "Exchange rates come from central banks and the UN Treasury."
 msgstr "Växelkurserna kommer från centralbanker och FN:s finansavdelning."
 
-#: usr/lib/xl-calculator/currency.py:635
+#: usr/lib/xl-calculator/currency.py:644
 msgid "Click Download Rates to get today's rates."
 msgstr "Klicka på Hämta kurser för att få dagens kurser."
 
-#: usr/lib/xl-calculator/currency.py:642
+#: usr/lib/xl-calculator/currency.py:651
 #, python-brace-format
 msgid "Couldn't download new rates. Using the rates from {date}."
 msgstr "Kunde inte hämta nya kurser. Använder kurserna från {date}."
 
-#: usr/lib/xl-calculator/currency.py:645
+#: usr/lib/xl-calculator/currency.py:654
 msgid "Couldn't download the UN Treasury's rates, which most currencies need."
 msgstr ""
 "Det gick inte att hämta FN-finansförvaltningens kurser, som de flesta "
 "valutor behöver."
 
-#. Translators: after the sources and dates, when the bank's site couldn't be reached and the rates came
-#. from xl-Calculator's copy of them on GitHub
-#: usr/lib/xl-calculator/currency.py:655
+#. Translators: as "(copy from GitHub)", when that copy itself hasn't been updated for over a week
+#: usr/lib/xl-calculator/currency.py:666
+msgid "(copy from GitHub, not updated recently)"
+msgstr "(kopia från GitHub, inte uppdaterad på länge)"
+
+#. Translators: after the sources and dates, when the bank's site couldn't be reached and the rates
+#. came from xl-Calculator's copy of them on GitHub
+#: usr/lib/xl-calculator/currency.py:670
 msgid "(copy from GitHub)"
 msgstr "(kopia från GitHub)"
 
-#: usr/lib/xl-calculator/currency.py:662
+#: usr/lib/xl-calculator/currency.py:677
 #, python-brace-format
 msgid "European Central Bank rates, {date}"
 msgstr "Europeiska centralbankens kurser, {date}"
 
-#: usr/lib/xl-calculator/currency.py:664
+#: usr/lib/xl-calculator/currency.py:679
 #, python-brace-format
 msgid "European Central Bank, {date}"
 msgstr "Europeiska centralbanken, {date}"
 
-#: usr/lib/xl-calculator/currency.py:665
+#: usr/lib/xl-calculator/currency.py:680
 #, python-brace-format
 msgid "UN Treasury, {date}"
 msgstr "FN:s finansavdelning, {date}"
 
-#: usr/lib/xl-calculator/currency.py:666
+#: usr/lib/xl-calculator/currency.py:681
 #, python-brace-format
 msgid "Bank of Canada, {date}"
 msgstr "Kanadas centralbank, {date}"
 
-#: usr/lib/xl-calculator/currency.py:668
+#: usr/lib/xl-calculator/currency.py:683
 #, python-brace-format
 msgid "UN Treasury operational rates, {date}"
 msgstr "FN:s operativa växelkurser, {date}"
 
-#: usr/lib/xl-calculator/currency.py:670
+#: usr/lib/xl-calculator/currency.py:685
 #, python-brace-format
 msgid "Bank of Canada rates, {date}"
 msgstr "Kanadas centralbanks kurser, {date}"
 
 #. Translators: the sources of the two rates, each with its date, such as
 #. "Rates: UN Treasury, Nov 15, 2026 · European Central Bank, Nov 17, 2026"
-#: usr/lib/xl-calculator/currency.py:673
+#: usr/lib/xl-calculator/currency.py:688
 #, python-brace-format
 msgid "Rates: {sources}"
 msgstr "Kurser: {sources}"
@@ -1754,16 +1759,18 @@ msgid ""
 "Some networks block one of these sites. Then xl-Calculator uses its own "
 "daily copy of the same rates, kept on GitHub (github.com/xlcheese/xlrates), "
 "and the line under the boxes ends with <b>(copy from GitHub)</b>. It's used "
-"only when the sites themselves can't be reached, and only if it's at most a "
-"week old. If nothing can be reached, the line under the boxes says why, such "
-"as a wrong date on the computer."
+"only when the sites themselves can't be reached, and never in place of newer "
+"rates you already have. If the copy hasn't been updated for over a week, the "
+"line says so. If nothing can be reached, the line under the boxes says why, "
+"such as a wrong date on the computer."
 msgstr ""
 "<b>När en webbplats inte går att nå</b>\n"
 "Vissa nätverk blockerar någon av de här webbplatserna. Då använder xl-"
 "Calculator sin egen dagliga kopia av samma kurser, som finns på GitHub "
 "(github.com/xlcheese/xlrates), och raden under rutorna slutar med <b>(kopia "
 "från GitHub)</b>. Den används bara när webbplatserna själva inte går att nå, "
-"och bara om den är högst en vecka gammal. Om ingenting går att nå säger "
+"och aldrig i stället för nyare kurser som du redan har. Om kopian inte har "
+"uppdaterats på över en vecka säger raden det. Om ingenting går att nå säger "
 "raden under rutorna varför, till exempel fel datum på datorn."
 
 #: usr/lib/xl-calculator/documentation.py:230
