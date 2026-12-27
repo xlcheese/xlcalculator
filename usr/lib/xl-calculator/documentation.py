@@ -225,6 +225,8 @@ HELP_PAGES = (
           "  • <b>Bank of Canada:</b> the New Taiwan Dollar, every working day."),
         _("<b>Getting the rates</b>\n"
           "xl-Calculator doesn't go online until you ask it to. The first time, click <b>Download Rates</b>. After that the button reads <b>Refresh Rates</b>: click it whenever you want the latest rates. The rates are kept in ~/.cache/xl-calculator, so the converter also works offline, with the last rates it downloaded. The line under the boxes always says how old they are."),
+        _("<b>When a site can't be reached</b>\n"
+          "Some networks block one of these sites. Then xl-Calculator uses its own daily copy of the same rates, kept on GitHub (github.com/xlcheese/xlrates), and the line under the boxes ends with <b>(copy from GitHub)</b>. It's used only when the sites themselves can't be reached, and only if it's at most a week old. If nothing can be reached, the line under the boxes says why, such as a wrong date on the computer."),
         _("<b>Converting</b>\n"
           "  1. Pick a currency beside each box. The first time it's US Dollar and Euro; after that, the pair you used last.\n"
           "  2. Type an amount in either box. The other box converts as you type.\n"

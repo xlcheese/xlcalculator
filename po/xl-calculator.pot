@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: xl-Calculator 0.13\n"
+"Project-Id-Version: xl-Calculator 0.14\n"
 "Report-Msgid-Bugs-To: https://github.com/xlcheese/xlcalculator/issues\n"
-"POT-Creation-Date: 2026-12-26 18:21+0000\n"
+"POT-Creation-Date: 2026-12-27 16:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,7 +48,7 @@ msgid "Close the menu"
 msgstr ""
 
 #: usr/lib/xl-calculator/buffet.py:1322
-#: usr/lib/xl-calculator/documentation.py:244
+#: usr/lib/xl-calculator/documentation.py:246
 #: usr/lib/xl-calculator/window.py:208
 msgid "Preferences"
 msgstr ""
@@ -711,43 +711,73 @@ msgstr ""
 msgid "Can't paste that"
 msgstr ""
 
+#: usr/lib/xl-calculator/currency.py:165
+#, python-brace-format
+msgid "the site answered with error {code}"
+msgstr ""
+
+#: usr/lib/xl-calculator/currency.py:167
+msgid ""
+"its security certificate wasn't accepted: check the computer's date and time"
+msgstr ""
+
+#: usr/lib/xl-calculator/currency.py:169
+msgid "its address couldn't be found"
+msgstr ""
+
+#: usr/lib/xl-calculator/currency.py:171
+msgid "it didn't answer"
+msgstr ""
+
+#: usr/lib/xl-calculator/currency.py:173
+msgid "the connection was refused or cut off"
+msgstr ""
+
+#: usr/lib/xl-calculator/currency.py:175
+msgid "what came back wasn't a rates file"
+msgstr ""
+
+#: usr/lib/xl-calculator/currency.py:176
+msgid "the connection failed"
+msgstr ""
+
 #. Translators: the date of the exchange rates, in Python's strftime format
 #. (%b month, %d day, %Y year), e.g. "Oct 28, 2026"
-#: usr/lib/xl-calculator/currency.py:259
+#: usr/lib/xl-calculator/currency.py:347
 msgid "%b %d, %Y"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:395
+#: usr/lib/xl-calculator/currency.py:484
 msgid "Exchange the two currencies"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:396
+#: usr/lib/xl-calculator/currency.py:485
 msgid ""
 "Refresh the exchange rates automatically. Change how often in Edit → "
 "Preferences."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:397
+#: usr/lib/xl-calculator/currency.py:486
 msgid "Download today's exchange rates"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:456
+#: usr/lib/xl-calculator/currency.py:545
 #: usr/lib/xl-calculator/currency_chooser.py:128
 #: usr/lib/xl-calculator/currency_chooser.py:132
 #: usr/lib/xl-calculator/window.py:47
 msgid "Refresh Rates"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:456
+#: usr/lib/xl-calculator/currency.py:545
 #: usr/lib/xl-calculator/currency_chooser.py:124
 msgid "Download Rates"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:498
+#: usr/lib/xl-calculator/currency.py:587
 msgid "Auto refresh off."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:501
+#: usr/lib/xl-calculator/currency.py:590
 #, python-brace-format
 msgid "Auto refresh on, every day, also when xl-Calculator is closed."
 msgid_plural ""
@@ -755,79 +785,87 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: usr/lib/xl-calculator/currency.py:503 usr/lib/xl-calculator/currency.py:506
+#: usr/lib/xl-calculator/currency.py:592 usr/lib/xl-calculator/currency.py:595
 msgid "Change how often in Edit → Preferences."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:504
+#: usr/lib/xl-calculator/currency.py:593
 #, python-brace-format
 msgid "Auto refresh on, every day while xl-Calculator is open."
 msgid_plural "Auto refresh on, every {days} days while xl-Calculator is open."
 msgstr[0] ""
 msgstr[1] ""
 
-#: usr/lib/xl-calculator/currency.py:539
+#: usr/lib/xl-calculator/currency.py:628
 msgid "Downloading exchange rates…"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:542
-msgid "Couldn't reach the European Central Bank."
+#. Translators: {reason} is why, such as "it didn't answer" or "its address couldn't be found"
+#: usr/lib/xl-calculator/currency.py:632
+#, python-brace-format
+msgid "Couldn't reach the European Central Bank: {reason}."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:543
+#: usr/lib/xl-calculator/currency.py:633
 msgid "Check the internet connection, then click Download Rates again."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:544
+#: usr/lib/xl-calculator/currency.py:634
 msgid "Exchange rates come from central banks and the UN Treasury."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:545
+#: usr/lib/xl-calculator/currency.py:635
 msgid "Click Download Rates to get today's rates."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:552
+#: usr/lib/xl-calculator/currency.py:642
 #, python-brace-format
 msgid "Couldn't download new rates. Using the rates from {date}."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:555
+#: usr/lib/xl-calculator/currency.py:645
 msgid "Couldn't download the UN Treasury's rates, which most currencies need."
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:563
+#. Translators: after the sources and dates, when the bank's site couldn't be reached and the rates came
+#. from xl-Calculator's copy of them on GitHub
+#: usr/lib/xl-calculator/currency.py:655
+msgid "(copy from GitHub)"
+msgstr ""
+
+#: usr/lib/xl-calculator/currency.py:662
 #, python-brace-format
 msgid "European Central Bank rates, {date}"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:565
+#: usr/lib/xl-calculator/currency.py:664
 #, python-brace-format
 msgid "European Central Bank, {date}"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:566
+#: usr/lib/xl-calculator/currency.py:665
 #, python-brace-format
 msgid "UN Treasury, {date}"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:567
+#: usr/lib/xl-calculator/currency.py:666
 #, python-brace-format
 msgid "Bank of Canada, {date}"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:569
+#: usr/lib/xl-calculator/currency.py:668
 #, python-brace-format
 msgid "UN Treasury operational rates, {date}"
 msgstr ""
 
-#: usr/lib/xl-calculator/currency.py:571
+#: usr/lib/xl-calculator/currency.py:670
 #, python-brace-format
 msgid "Bank of Canada rates, {date}"
 msgstr ""
 
 #. Translators: the sources of the two rates, each with its date, such as
 #. "Rates: UN Treasury, Nov 15, 2026 · European Central Bank, Nov 17, 2026"
-#: usr/lib/xl-calculator/currency.py:574
+#: usr/lib/xl-calculator/currency.py:673
 #, python-brace-format
 msgid "Rates: {sources}"
 msgstr ""
@@ -936,7 +974,7 @@ msgid "Quit xl-Calculator"
 msgstr ""
 
 #: usr/lib/xl-calculator/documentation.py:34
-#: usr/lib/xl-calculator/documentation.py:263
+#: usr/lib/xl-calculator/documentation.py:265
 #: usr/lib/xl-calculator/preferences.py:53
 msgid "Modes"
 msgstr ""
@@ -1472,6 +1510,17 @@ msgstr ""
 
 #: usr/lib/xl-calculator/documentation.py:228
 msgid ""
+"<b>When a site can't be reached</b>\n"
+"Some networks block one of these sites. Then xl-Calculator uses its own "
+"daily copy of the same rates, kept on GitHub (github.com/xlcheese/xlrates), "
+"and the line under the boxes ends with <b>(copy from GitHub)</b>. It's used "
+"only when the sites themselves can't be reached, and only if it's at most a "
+"week old. If nothing can be reached, the line under the boxes says why, such "
+"as a wrong date on the computer."
+msgstr ""
+
+#: usr/lib/xl-calculator/documentation.py:230
+msgid ""
 "<b>Converting</b>\n"
 "  1. Pick a currency beside each box. The first time it's US Dollar and "
 "Euro; after that, the pair you used last.\n"
@@ -1482,7 +1531,7 @@ msgid ""
 "European Central Bank's US or Canadian dollar rate, so both are named."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:232
+#: usr/lib/xl-calculator/documentation.py:234
 msgid ""
 "<b>Add or Remove Currencies</b>\n"
 "The menus offer the 20 most traded currencies, and your own region's. To "
@@ -1493,7 +1542,7 @@ msgid ""
 "than the bank's appear once rates have been downloaded."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:234
+#: usr/lib/xl-calculator/documentation.py:236
 msgid ""
 "  <b>⇅ Swap</b>  exchanges the two currencies; the amount in the top box "
 "stays\n"
@@ -1502,7 +1551,7 @@ msgid ""
 "  <b>±</b>  makes the amount negative"
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:237
+#: usr/lib/xl-calculator/documentation.py:239
 msgid ""
 "<b>Auto Refresh</b>\n"
 "Click <b>Auto Refresh</b> (or switch on <b>Refresh rates automatically</b> "
@@ -1511,7 +1560,7 @@ msgid ""
 "you have downloaded rates."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:239
+#: usr/lib/xl-calculator/documentation.py:241
 msgid ""
 "Normally rates refresh only while xl-Calculator is open. With <b>Also when "
 "xl-Calculator is closed</b> switched on in Preferences, a small scheduled "
@@ -1521,14 +1570,14 @@ msgid ""
 "tries again the next day. Switching either setting off stops it."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:240
+#: usr/lib/xl-calculator/documentation.py:242
 msgid ""
 "These are reference rates, the middle of the market. A bank or a card "
 "usually charges a little more. The UN Treasury's rates change only once or "
 "twice a month, so they can be further from today's market."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:241
+#: usr/lib/xl-calculator/documentation.py:243
 msgid ""
 "<b>Keyboard</b>\n"
 "The same keys as the Unit Converter: numbers, Backspace, Delete, Escape, and "
@@ -1536,19 +1585,19 @@ msgid ""
 "<b>=</b> captures."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:245
+#: usr/lib/xl-calculator/documentation.py:247
 msgid ""
 "Open <b>Edit → Preferences</b>. Changes take effect at once. <b>Reset to "
 "Defaults</b> puts every preference back the way it was the first time; it "
 "doesn't touch the saved history."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:246
+#: usr/lib/xl-calculator/documentation.py:248
 #: usr/lib/xl-calculator/preferences.py:52
 msgid "General"
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:247
+#: usr/lib/xl-calculator/documentation.py:249
 msgid ""
 "<b>Numbers</b>\n"
 "  • <b>Decimal places:</b> Rounds answers to 0–50 decimal places (default "
@@ -1564,21 +1613,21 @@ msgid ""
 "retains plain digits."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:251
+#: usr/lib/xl-calculator/documentation.py:253
 msgid ""
 "<b>Scientific</b>\n"
 "  • <b>Angle units:</b> Sets degrees or radians for sin, cos, and tan. The "
 "Rad/Deg button in Scientific changes the same setting."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:253
+#: usr/lib/xl-calculator/documentation.py:255
 msgid ""
 "<b>Programmer</b>\n"
 "  • <b>Word size</b> and <b>Starting number base:</b> For Programmer mode; "
 "its buttons change the same settings."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:255
+#: usr/lib/xl-calculator/documentation.py:257
 msgid ""
 "<b>Currency Converter</b>\n"
 "  • <b>Refresh rates automatically:</b> The same setting as the Auto Refresh "
@@ -1593,7 +1642,7 @@ msgid ""
 "Currencies…</b> in the menus."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:260
+#: usr/lib/xl-calculator/documentation.py:262
 msgid ""
 "<b>History</b>\n"
 "  • <b>Keep history after closing:</b> Restores history upon launch. "
@@ -1602,19 +1651,19 @@ msgid ""
 "  • <b>Delete Saved History:</b> Clears the history and deletes the file."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:264
+#: usr/lib/xl-calculator/documentation.py:266
 msgid ""
 "Switch off unused modes to hide them from the Mode menu. At least one mode "
 "stays on."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:265
+#: usr/lib/xl-calculator/documentation.py:267
 #: usr/lib/xl-calculator/preferences.py:54
 #: usr/lib/xl-calculator/preferences.py:217
 msgid "Menu"
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:266
+#: usr/lib/xl-calculator/documentation.py:268
 msgid ""
 "  • <b>Buffet menu:</b> Every menu at once, from a button in the title bar "
 "(default on). Switched off, xl-Calculator has a menu bar instead.\n"
@@ -1625,7 +1674,7 @@ msgid ""
 "as the window, stacked up, with the shortcuts next to the items."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:268
+#: usr/lib/xl-calculator/documentation.py:270
 msgid ""
 "  • <b>Wayland pop-ups (experimental):</b> On a Wayland desktop, the Buffet "
 "menu opens as Wayland pop-ups attached to the window, instead of xl-"
@@ -1633,11 +1682,11 @@ msgid ""
 "Calculator starts."
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:270
+#: usr/lib/xl-calculator/documentation.py:272
 msgid "Keyboard"
 msgstr ""
 
-#: usr/lib/xl-calculator/documentation.py:278
+#: usr/lib/xl-calculator/documentation.py:280
 msgid "Help - xl-Calculator"
 msgstr ""
 

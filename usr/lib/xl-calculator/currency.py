@@ -19,9 +19,12 @@ import json
 import locale
 import os
 import re
+import socket
+import ssl
 import subprocess
 import threading
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP, localcontext
@@ -43,6 +46,13 @@ UN_URL = os.environ.get("XL_CALCULATOR_UN_URL",
                         None if TESTING else "https://treasury.un.org/operationalrates/xsql2XML.php")
 BOC_URL = os.environ.get("XL_CALCULATOR_BOC_URL",
                          None if TESTING else "https://www.bankofcanada.ca/valet/observations/FXTWDCAD/json?recent=1")
+# A daily copy of all three, made on GitHub (github.com/xlcheese/xlrates), for when the bank's site can't be reached
+# (some networks block it): from GitHub's file server, or else through GitHub's own API. Used only if it's at most
+# MIRROR_DAYS old, and checked like a download. XL_CALCULATOR_MIRROR_URLS (space-separated) for the tests.
+MIRROR_URLS = tuple(os.environ.get("XL_CALCULATOR_MIRROR_URLS", "" if TESTING else
+                                   "https://raw.githubusercontent.com/xlcheese/xlrates/main/rates.json "
+                                   "https://api.github.com/repos/xlcheese/xlrates/contents/rates.json").split())
+MIRROR_DAYS = 7
 UN_DAYS = 14                                # the UN sets its rates once or twice a month: fetched at most this often
 USER_AGENT = f"xl-Calculator/{APP_VERSION} (+https://github.com/xlcheese/xlcalculator)"
 RATES_DIR = os.path.join(GLib.get_user_cache_dir(), "xl-calculator")      # ~/.cache/xl-calculator
@@ -126,7 +136,10 @@ def parse_boc_rate(text):
 
 
 def fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    headers = {"User-Agent": USER_AGENT}
+    if url.startswith("https://api.github.com/"):
+        headers["Accept"] = "application/vnd.github.raw"    # the file itself, not a description of it
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=20) as response:
         return response.read(MAX_RATES_SIZE).decode("utf-8", "replace")
 
@@ -140,27 +153,94 @@ last_failed = set()
 RETIRED_CURRENCIES = {"BGN": ("Bulgarian Lev", "2026-01-01"), "HRK": ("Croatian Kuna", "2023-01-01")}
 
 
+class RatesUnavailable(OSError):
+    """Neither the bank nor the copy on GitHub could be had: the reason, in words, for the Currency Converter."""
+
+
+def failure_reason(error):
+    """Why a download failed, in a few words people can act on."""
+    reason = getattr(error, "reason", error)
+    text = str(reason).lower()
+    if isinstance(error, urllib.error.HTTPError):
+        return _("the site answered with error {code}").format(code=error.code)
+    if isinstance(reason, ssl.SSLCertVerificationError) or "certificate" in text:
+        return _("its security certificate wasn't accepted: check the computer's date and time")
+    if isinstance(reason, socket.gaierror) or "name or service not known" in text or "name resolution" in text:
+        return _("its address couldn't be found")
+    if isinstance(reason, (socket.timeout, TimeoutError)) or "timed out" in text:
+        return _("it didn't answer")
+    if isinstance(reason, (ConnectionRefusedError, ConnectionResetError)) or "refused" in text or "reset" in text:
+        return _("the connection was refused or cut off")
+    if isinstance(error, ValueError):
+        return _("what came back wasn't a rates file")
+    return _("the connection failed")
+
+
+def fetch_mirror():
+    """The copy of the rates on GitHub (see MIRROR_URLS), checked like a download: the file's data, or raises."""
+    error = ValueError("no copy")
+    for url in MIRROR_URLS:
+        try:
+            data = json.loads(fetch(url))
+            checked = checked_rates(data) if isinstance(data, dict) else None
+            if checked is None:
+                raise ValueError("not a rates file")
+            if (datetime.now() - datetime.strptime(checked["date"], "%Y-%m-%d")).days > MIRROR_DAYS:
+                raise ValueError(f"the copy is from {checked['date']}: too old")
+            return data
+        except (OSError, ValueError) as failure:
+            print(f"Couldn't use the copy of the rates at {url}: {failure}")
+            error = failure
+    raise error
+
+
 def download_rates():
-    """Download today's rates and keep a copy. Raises OSError or ValueError if the European Central Bank's
-    can't be had: they are needed for all the others. The UN Treasury's (fetched only when ours are two
-    weeks old) and the Bank of Canada's are kept from last time if they can't be downloaded."""
-    date, rates = parse_rates(fetch(RATES_URL))
+    """Download today's rates and keep a copy. The European Central Bank's are needed for all the others: if its
+    site can't be reached, the copy on GitHub is used instead (see MIRROR_URLS), and if that can't be had either,
+    raises RatesUnavailable, with the reason. The UN Treasury's (fetched only when ours are two weeks old) and the
+    Bank of Canada's are taken from the copy on GitHub if they can't be downloaded, or else kept from last time."""
     now = time.time()
-    data = {"date": date, "downloaded": now, "rates": {c: str(r) for c, r in rates.items()}}
     previous = read_rates_file() or {}
     last_failed.clear()
-    for key, url, parse, due in ((UN, UN_URL, parse_un_rates, UN_DAYS * 86400 - 600),
-                                 (BOC, BOC_URL, parse_boc_rate, 0)):
-        part = previous.get(key)
-        if url and (not isinstance(part, dict) or now - part.get("downloaded", 0) >= due):
+    mirror = {}                             # the copy on GitHub, once fetched: {} until then, None if it failed
+
+    def from_mirror():
+        nonlocal mirror
+        if mirror == {}:
             try:
-                part_date, part_rates = parse(fetch(url))
-                part = {"date": part_date, "downloaded": now, "rates": {c: str(r) for c, r in part_rates.items()}}
-            except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
-                print(f"Couldn't download the {key.upper()} exchange rates: {error}")
-                last_failed.add(key)
-        if isinstance(part, dict):
-            data[key] = part
+                mirror = fetch_mirror()
+            except (OSError, ValueError):
+                mirror = None
+        return mirror
+
+    try:
+        date, rates = parse_rates(fetch(RATES_URL))
+    except (OSError, ValueError) as error:
+        print(f"Couldn't download the European Central Bank's rates: {error}")
+        data = from_mirror()
+        if data is None:
+            raise RatesUnavailable(failure_reason(error)) from error
+        data = dict(data, downloaded=now, via="mirror")     # its own sources and dates, kept as they are
+    else:
+        data = {"date": date, "downloaded": now, "rates": {c: str(r) for c, r in rates.items()}}
+        for key, url, parse, due in ((UN, UN_URL, parse_un_rates, UN_DAYS * 86400 - 600),
+                                     (BOC, BOC_URL, parse_boc_rate, 0)):
+            part = previous.get(key)
+            if url and (not isinstance(part, dict) or now - part.get("downloaded", 0) >= due):
+                try:
+                    part_date, part_rates = parse(fetch(url))
+                    part = {"date": part_date, "downloaded": now,
+                            "rates": {c: str(r) for c, r in part_rates.items()}}
+                except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
+                    print(f"Couldn't download the {key.upper()} exchange rates: {error}")
+                    copy = (from_mirror() or {}).get(key) if MIRROR_URLS else None
+                    if checked_part(copy) is not None and (checked_part(part) is None
+                                                          or copy["date"] > part.get("date", "")):
+                        part = dict(copy, via="mirror")
+                    else:
+                        last_failed.add(key)
+            if isinstance(part, dict):
+                data[key] = part
     os.makedirs(RATES_DIR, exist_ok=True)
     temporary = RATES_FILE + ".new"
     with open(temporary, "w") as f:
@@ -213,7 +293,15 @@ def checked_rates(data):
         if "TWD" not in rates or sources["TWD"] == UN:
             rates["TWD"], sources["TWD"] = euro_rates["CAD"] / boc[2]["TWD"], BOC
     return {"date": date, "downloaded": downloaded, "rates": {c: str(r) for c, r in rates.items()},
-            "sources": sources, "dates": dates}
+            "sources": sources, "dates": dates, "mirrored": mirrored_sources(data)}
+
+
+def mirrored_sources(data):
+    """The sources whose rates came from the copy on GitHub: all of them, or just the UN Treasury's or the Bank of
+    Canada's when only their sites couldn't be reached."""
+    if data.get("via") == "mirror":
+        return [ECB, UN, BOC]
+    return [key for key in (UN, BOC) if isinstance(data.get(key), dict) and data[key].get("via") == "mirror"]
 
 
 def load_rates():
@@ -328,6 +416,7 @@ class Rates:
     downloading = False
     failed = False                          # the last download didn't work
     un_failed = False                       # it worked, but not the UN Treasury's part
+    reason = ""                             # why the last download failed, in words (see failure_reason())
 
     @classmethod
     def get(cls):
@@ -539,7 +628,8 @@ class CurrencyMode:
             return _("Downloading exchange rates…")
         if data is None:
             if Rates.failed:
-                return (_("Couldn't reach the European Central Bank.") + "\n"
+                # Translators: {reason} is why, such as "it didn't answer" or "its address couldn't be found"
+                return (_("Couldn't reach the European Central Bank: {reason}.").format(reason=Rates.reason) + "\n"
                         + _("Check the internet connection, then click Download Rates again."))
             return (_("Exchange rates come from central banks and the UN Treasury.") + "\n"
                     + _("Click Download Rates to get today's rates."))
@@ -557,7 +647,16 @@ class CurrencyMode:
 
     @staticmethod
     def rates_sources_line(data, from_code, to_code):
-        """Where this pair's rates come from, and their dates."""
+        """Where this pair's rates come from, and their dates; and when they came through the copy on GitHub."""
+        line = CurrencyMode.sources_text(data, from_code, to_code)
+        if set(data.get("mirrored", ())) & rate_sources(data["sources"], from_code, to_code):
+            # Translators: after the sources and dates, when the bank's site couldn't be reached and the rates came
+            # from xl-Calculator's copy of them on GitHub
+            line += " " + _("(copy from GitHub)")
+        return line
+
+    @staticmethod
+    def sources_text(data, from_code, to_code):
         used = rate_sources(data["sources"], from_code, to_code)
         if used == {ECB}:
             return _("European Central Bank rates, {date}").format(date=rates_date_text(data))
@@ -587,6 +686,7 @@ class CurrencyMode:
                 result = download_rates()
             except (OSError, ValueError) as error:
                 print(f"Couldn't download the exchange rates: {error}")
+                Rates.reason = str(error) if isinstance(error, RatesUnavailable) else failure_reason(error)
                 result = None
             GLib.idle_add(done, result)
 
