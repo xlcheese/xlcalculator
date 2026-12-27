@@ -19,7 +19,7 @@ Alt+M, or Ctrl+Alt and the mode's first letter).
 - **Financial**: loans and savings (N, I/Y, PV, PMT, FV), cash flows (NPV, IRR), and depreciation
 - **Programmer**: HEX, DEC, OCT, and BIN; word sizes from 8 to 64 bits; and bitwise operators
 - **Unit Converter**: twelve categories, converted as you type
-- **Currency Converter**: about 150 currencies, with official rates from the European Central Bank, the United Nations Treasury, and the Bank of Canada
+- **Currency Converter**: about 150 currencies, with official rates from the European Central Bank, the United Nations Treasury, and the Bank of Canada (and a daily copy of them in [xlrates](https://github.com/xlcheese/xlrates), for networks that block one of those sites)
 
 Every answer goes into a history you can click to reuse. The history can be
 printed like an adding-machine tape. With `python3-mpmath` installed, answers
