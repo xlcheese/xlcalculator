@@ -1,7 +1,5 @@
-<img src="usr/share/icons/hicolor/scalable/apps/io.github.xlcheese.XlCalculator.svg" alt="" width="96" align="right">
-
-# xl-Calculator
-
+<p align="center"><img src="usr/share/icons/hicolor/scalable/apps/io.github.xlcheese.XlCalculator.svg" alt="" width="128"></p>
+<h1 align="center">xl-Calculator</h1>
 A calculator for Linux Mint and the Cinnamon desktop, made in the style of the
 Mint X-Apps: the system theme, and nothing that looks out of place next to Xed
 or Xviewer. Its menus are a [Buffet menu](https://github.com/xlcheese/buffet-menu):
