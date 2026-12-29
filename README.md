@@ -2,10 +2,11 @@
 <h1 align="center">xl-Calculator</h1>
 A calculator for Linux Mint and the Cinnamon desktop, made in the style of the
 Mint X-Apps: the system theme, and nothing that looks out of place next to Xed
-or Xviewer. Its menus are a [Buffet menu](https://github.com/xlcheese/buffet-menu):
-every menu at once, from one button in the title bar.
-
-![Scientific mode](screenshots/scientific.png)
+or Xviewer. Includes 6 modes and ability to print.  
+<p align="center">
+  <img src="screenshots/scientific.png" width="494"
+       alt="Calculator in Scientific Mode">
+</p>
 
 ## Modes
 
